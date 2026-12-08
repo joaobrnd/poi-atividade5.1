@@ -235,3 +235,12 @@ scripts/
   02-instalar-cluster.sh Docker, kubectl, Minikube e subida do cluster
   03-deploy.sh           kubectl apply e verificação
 ```
+
+## Atividade 5.2 — HPA e VPA
+
+A segunda parte (provisionamento automático com Horizontal e Vertical Pod
+Autoscaler, testes de carga e análise) está documentada em
+[`docs/atividade-5.2-autoscaling.md`](docs/atividade-5.2-autoscaling.md).
+Manifestos em [`k8s/autoscaling/`](k8s/autoscaling), carga em
+[`loadtest/`](loadtest), scripts `04` a `07` em [`scripts/`](scripts) e
+resultados em [`resultados/`](resultados).

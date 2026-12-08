@@ -1,0 +1,31 @@
+# VPA V1 - io-service
+# Politica V1: modo Recreate (o updater despeja o pod e o admission controller recria com os novos valores); ajusta requests E limits mantendo a proporcao original; limites amplos.
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: io-service-v1
+  namespace: poi
+  labels:
+    app: io-service
+    politica: v1
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: io-service
+  updatePolicy:
+    updateMode: "Recreate"
+    # O updater, por padrao, so despeja pods quando ha >= 2 replicas.
+    # memory-service e io-service tem 1 replica, entao baixamos para 1.
+    minReplicas: 1
+  resourcePolicy:
+    containerPolicies:
+      - containerName: io-service
+        controlledResources: ["cpu", "memory"]
+        controlledValues: RequestsAndLimits
+        minAllowed:
+          cpu: 100m
+          memory: 128Mi
+        maxAllowed:
+          cpu: 1500m
+          memory: 1Gi

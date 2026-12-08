@@ -1,0 +1,31 @@
+# VPA V2 - cpu-service
+# Politica V2: modo InPlaceOrRecreate (redimensiona o pod sem reinicia-lo quando possivel); ajusta so os requests, limits ficam fixos; limites estreitos.
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: cpu-service-v2
+  namespace: poi
+  labels:
+    app: cpu-service
+    politica: v2
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: cpu-service
+  updatePolicy:
+    updateMode: "InPlaceOrRecreate"
+    # O updater, por padrao, so despeja pods quando ha >= 2 replicas.
+    # memory-service e io-service tem 1 replica, entao baixamos para 1.
+    minReplicas: 1
+  resourcePolicy:
+    containerPolicies:
+      - containerName: cpu-service
+        controlledResources: ["cpu", "memory"]
+        controlledValues: RequestsOnly
+        minAllowed:
+          cpu: 50m
+          memory: 64Mi
+        maxAllowed:
+          cpu: 1
+          memory: 512Mi
