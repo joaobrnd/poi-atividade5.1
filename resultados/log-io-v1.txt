@@ -1,0 +1,1816 @@
+>>> [1/5] Restaurando o estado base de io-service (sem HPA/VPA, recursos originais)
+No resources found
+service/io-service-headless unchanged
+statefulset.apps/io-service configured
+statefulset.apps/io-service restarted
+Waiting for partitioned roll out to finish: 0 out of 1 new pods have been updated...
+Waiting for partitioned roll out to finish: 0 out of 1 new pods have been updated...
+Waiting for partitioned roll out to finish: 0 out of 1 new pods have been updated...
+Waiting for partitioned roll out to finish: 0 out of 1 new pods have been updated...
+Waiting for partitioned roll out to finish: 0 out of 1 new pods have been updated...
+Waiting for partitioned roll out to finish: 0 out of 1 new pods have been updated...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+    aguardando 60 s para o metrics-server ter amostras dos pods novos
+>>> [2/5] Aplicando a politica v1: io-v1-recreate.yaml
+verticalpodautoscaler.autoscaling.k8s.io/io-service-v1 created
+NAME                                                     MODE       CPU   MEM   PROVIDED   AGE
+verticalpodautoscaler.autoscaling.k8s.io/io-service-v1   Recreate                          20s
+>>> [3/5] Iniciando a coleta de metricas do cluster (a cada 10s)
+>>> [4/5] Teste de carga k6 (perfil=niveis, rps=9/27/65, escala=0.4)
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/carga.js
+        output: csv (/out/k6.csv.gz)
+
+     scenarios: (100.00%) 1 scenario, 600 max VUs, 8m3s max duration (incl. graceful stop):
+              * carga: Up to 65.00 iterations/s for 7m48s over 8 stages (maxVUs: 50-600, gracefulStop: 15s)
+
+
+running (0m01.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   0% ] 000/050 VUs  0m01.0s/7m48s  00.48 iters/s
+
+running (0m02.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   0% ] 000/050 VUs  0m02.0s/7m48s  00.48 iters/s
+
+running (0m03.0s), 000/050 VUs, 1 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m03.0s/7m48s  01.04 iters/s
+
+running (0m04.0s), 000/050 VUs, 3 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m04.0s/7m48s  01.61 iters/s
+
+running (0m05.0s), 000/050 VUs, 5 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m05.0s/7m48s  02.02 iters/s
+
+running (0m06.0s), 000/050 VUs, 7 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m06.0s/7m48s  02.36 iters/s
+
+running (0m07.0s), 000/050 VUs, 9 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m07.0s/7m48s  02.66 iters/s
+
+running (0m08.0s), 000/050 VUs, 12 complete and 0 interrupted iterations
+carga   [   2% ] 000/050 VUs  0m08.0s/7m48s  03.05 iters/s
+
+running (0m09.0s), 000/050 VUs, 15 complete and 0 interrupted iterations
+carga   [   2% ] 000/050 VUs  0m09.0s/7m48s  03.39 iters/s
+
+running (0m10.0s), 000/050 VUs, 19 complete and 0 interrupted iterations
+carga   [   2% ] 000/050 VUs  0m10.0s/7m48s  03.80 iters/s
+
+running (0m11.0s), 000/050 VUs, 23 complete and 0 interrupted iterations
+carga   [   2% ] 000/050 VUs  0m11.0s/7m48s  04.18 iters/s
+
+running (0m12.0s), 000/050 VUs, 27 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m12.0s/7m48s  04.52 iters/s
+
+running (0m13.0s), 000/050 VUs, 32 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m13.0s/7m48s  04.91 iters/s
+
+running (0m14.0s), 000/050 VUs, 37 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m14.0s/7m48s  05.27 iters/s
+
+running (0m15.0s), 001/050 VUs, 42 complete and 0 interrupted iterations
+carga   [   3% ] 001/050 VUs  0m15.0s/7m48s  05.68 iters/s
+
+running (0m16.0s), 000/050 VUs, 48 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m16.0s/7m48s  06.00 iters/s
+
+running (0m17.0s), 001/050 VUs, 54 complete and 0 interrupted iterations
+carga   [   4% ] 001/050 VUs  0m17.0s/7m48s  06.42 iters/s
+
+running (0m18.0s), 000/050 VUs, 61 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m18.0s/7m48s  06.75 iters/s
+
+running (0m19.0s), 000/050 VUs, 68 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m19.0s/7m48s  07.13 iters/s
+
+running (0m20.0s), 000/050 VUs, 75 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m20.0s/7m48s  07.48 iters/s
+
+running (0m21.0s), 000/050 VUs, 83 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m21.0s/7m48s  07.87 iters/s
+
+running (0m22.0s), 000/050 VUs, 91 complete and 0 interrupted iterations
+carga   [   5% ] 000/050 VUs  0m22.0s/7m48s  08.24 iters/s
+
+running (0m23.0s), 001/050 VUs, 99 complete and 0 interrupted iterations
+carga   [   5% ] 001/050 VUs  0m23.0s/7m48s  08.63 iters/s
+
+running (0m24.0s), 000/050 VUs, 108 complete and 0 interrupted iterations
+carga   [   5% ] 000/050 VUs  0m24.0s/7m48s  08.97 iters/s
+
+running (0m25.0s), 000/050 VUs, 117 complete and 0 interrupted iterations
+carga   [   5% ] 000/050 VUs  0m25.0s/7m48s  09.00 iters/s
+
+running (0m26.0s), 000/050 VUs, 126 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m26.0s/7m48s  09.00 iters/s
+
+running (0m27.0s), 000/050 VUs, 135 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m27.0s/7m48s  09.00 iters/s
+
+running (0m28.0s), 000/050 VUs, 144 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m28.0s/7m48s  09.00 iters/s
+
+running (0m29.0s), 000/050 VUs, 153 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m29.0s/7m48s  09.00 iters/s
+
+running (0m30.0s), 000/050 VUs, 162 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m30.0s/7m48s  09.00 iters/s
+
+running (0m31.0s), 000/050 VUs, 171 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m31.0s/7m48s  09.00 iters/s
+
+running (0m32.0s), 000/050 VUs, 180 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m32.0s/7m48s  09.00 iters/s
+
+running (0m33.0s), 000/050 VUs, 189 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m33.0s/7m48s  09.00 iters/s
+
+running (0m34.0s), 000/050 VUs, 198 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m34.0s/7m48s  09.00 iters/s
+
+running (0m35.0s), 000/050 VUs, 207 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m35.0s/7m48s  09.00 iters/s
+
+running (0m36.0s), 000/050 VUs, 216 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m36.0s/7m48s  09.00 iters/s
+
+running (0m37.0s), 000/050 VUs, 225 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m37.0s/7m48s  09.00 iters/s
+
+running (0m38.0s), 000/050 VUs, 234 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m38.0s/7m48s  09.00 iters/s
+
+running (0m39.0s), 000/050 VUs, 243 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m39.0s/7m48s  09.00 iters/s
+
+running (0m40.0s), 000/050 VUs, 252 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m40.0s/7m48s  09.00 iters/s
+
+running (0m41.0s), 000/050 VUs, 261 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m41.0s/7m48s  09.00 iters/s
+
+running (0m42.0s), 000/050 VUs, 270 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m42.0s/7m48s  09.00 iters/s
+
+running (0m43.0s), 000/050 VUs, 279 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m43.0s/7m48s  09.00 iters/s
+
+running (0m44.0s), 000/050 VUs, 288 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m44.0s/7m48s  09.00 iters/s
+
+running (0m45.0s), 000/050 VUs, 297 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m45.0s/7m48s  09.00 iters/s
+
+running (0m46.0s), 000/050 VUs, 306 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m46.0s/7m48s  09.00 iters/s
+
+running (0m47.0s), 000/050 VUs, 315 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m47.0s/7m48s  09.00 iters/s
+
+running (0m48.0s), 000/050 VUs, 324 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m48.0s/7m48s  09.00 iters/s
+
+running (0m49.0s), 000/050 VUs, 333 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m49.0s/7m48s  09.00 iters/s
+
+running (0m50.0s), 000/050 VUs, 342 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m50.0s/7m48s  09.00 iters/s
+
+running (0m51.0s), 000/050 VUs, 351 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m51.0s/7m48s  09.00 iters/s
+
+running (0m52.0s), 000/050 VUs, 360 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m52.0s/7m48s  09.00 iters/s
+
+running (0m53.0s), 000/050 VUs, 369 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m53.0s/7m48s  09.00 iters/s
+
+running (0m54.0s), 000/050 VUs, 378 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m54.0s/7m48s  09.00 iters/s
+
+running (0m55.0s), 000/050 VUs, 387 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m55.0s/7m48s  09.00 iters/s
+
+running (0m56.0s), 000/050 VUs, 396 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m56.0s/7m48s  09.00 iters/s
+
+running (0m57.0s), 000/050 VUs, 405 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m57.0s/7m48s  09.00 iters/s
+
+running (0m58.0s), 000/050 VUs, 414 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m58.0s/7m48s  09.00 iters/s
+
+running (0m59.0s), 000/050 VUs, 423 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  0m59.0s/7m48s  09.00 iters/s
+
+running (1m00.0s), 000/050 VUs, 432 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m00.0s/7m48s  09.00 iters/s
+
+running (1m01.0s), 000/050 VUs, 441 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m01.0s/7m48s  09.00 iters/s
+
+running (1m02.0s), 000/050 VUs, 450 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m02.0s/7m48s  09.00 iters/s
+
+running (1m03.0s), 000/050 VUs, 459 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m03.0s/7m48s  09.00 iters/s
+
+running (1m04.0s), 000/050 VUs, 468 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m04.0s/7m48s  09.00 iters/s
+
+running (1m05.0s), 000/050 VUs, 477 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m05.0s/7m48s  09.00 iters/s
+
+running (1m06.0s), 000/050 VUs, 486 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m06.0s/7m48s  09.00 iters/s
+
+running (1m07.0s), 000/050 VUs, 495 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m07.0s/7m48s  09.00 iters/s
+
+running (1m08.0s), 000/050 VUs, 504 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m08.0s/7m48s  09.00 iters/s
+
+running (1m09.0s), 000/050 VUs, 513 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m09.0s/7m48s  09.00 iters/s
+
+running (1m10.0s), 000/050 VUs, 522 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m10.0s/7m48s  09.00 iters/s
+
+running (1m11.0s), 000/050 VUs, 531 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m11.0s/7m48s  09.00 iters/s
+
+running (1m12.0s), 000/050 VUs, 540 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m12.0s/7m48s  09.00 iters/s
+
+running (1m13.0s), 000/050 VUs, 549 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m13.0s/7m48s  09.00 iters/s
+
+running (1m14.0s), 000/050 VUs, 558 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m14.0s/7m48s  09.00 iters/s
+
+running (1m15.0s), 000/050 VUs, 567 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m15.0s/7m48s  09.00 iters/s
+
+running (1m16.0s), 000/050 VUs, 576 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m16.0s/7m48s  09.00 iters/s
+
+running (1m17.0s), 000/050 VUs, 585 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m17.0s/7m48s  09.00 iters/s
+
+running (1m18.0s), 000/050 VUs, 594 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m18.0s/7m48s  09.00 iters/s
+
+running (1m19.0s), 000/050 VUs, 603 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m19.0s/7m48s  09.00 iters/s
+
+running (1m20.0s), 000/050 VUs, 612 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m20.0s/7m48s  09.00 iters/s
+
+running (1m21.0s), 000/050 VUs, 621 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m21.0s/7m48s  09.00 iters/s
+
+running (1m22.0s), 000/050 VUs, 630 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m22.0s/7m48s  09.00 iters/s
+
+running (1m23.0s), 000/050 VUs, 639 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m23.0s/7m48s  09.00 iters/s
+
+running (1m24.0s), 000/050 VUs, 648 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m24.0s/7m48s  09.00 iters/s
+
+running (1m25.0s), 000/050 VUs, 657 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m25.0s/7m48s  09.00 iters/s
+
+running (1m26.0s), 000/050 VUs, 666 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m26.0s/7m48s  09.00 iters/s
+
+running (1m27.0s), 000/050 VUs, 675 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m27.0s/7m48s  09.00 iters/s
+
+running (1m28.0s), 000/050 VUs, 684 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m28.0s/7m48s  09.00 iters/s
+
+running (1m29.0s), 000/050 VUs, 693 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m29.0s/7m48s  09.00 iters/s
+
+running (1m30.0s), 000/050 VUs, 702 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m30.0s/7m48s  09.00 iters/s
+
+running (1m31.0s), 000/050 VUs, 711 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m31.0s/7m48s  09.00 iters/s
+
+running (1m32.0s), 000/050 VUs, 720 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m32.0s/7m48s  09.00 iters/s
+
+running (1m33.0s), 000/050 VUs, 729 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m33.0s/7m48s  09.00 iters/s
+
+running (1m34.0s), 000/050 VUs, 738 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m34.0s/7m48s  09.00 iters/s
+
+running (1m35.0s), 000/050 VUs, 747 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m35.0s/7m48s  09.00 iters/s
+
+running (1m36.0s), 000/050 VUs, 756 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m36.0s/7m48s  09.00 iters/s
+
+running (1m37.0s), 000/050 VUs, 766 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m37.0s/7m48s  09.74 iters/s
+
+running (1m38.0s), 000/050 VUs, 776 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m38.0s/7m48s  10.49 iters/s
+
+running (1m39.0s), 001/050 VUs, 786 complete and 0 interrupted iterations
+carga   [  21% ] 001/050 VUs  1m39.0s/7m48s  11.24 iters/s
+
+running (1m40.0s), 000/050 VUs, 798 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m40.0s/7m48s  11.96 iters/s
+
+running (1m41.0s), 001/050 VUs, 810 complete and 0 interrupted iterations
+carga   [  22% ] 001/050 VUs  1m41.0s/7m48s  12.75 iters/s
+
+running (1m42.0s), 000/050 VUs, 824 complete and 0 interrupted iterations
+carga   [  22% ] 000/050 VUs  1m42.0s/7m48s  13.49 iters/s
+
+running (1m43.0s), 001/050 VUs, 837 complete and 0 interrupted iterations
+carga   [  22% ] 001/050 VUs  1m43.0s/7m48s  14.25 iters/s
+
+running (1m44.0s), 000/050 VUs, 852 complete and 0 interrupted iterations
+carga   [  22% ] 000/050 VUs  1m44.0s/7m48s  14.96 iters/s
+
+running (1m45.0s), 001/050 VUs, 867 complete and 0 interrupted iterations
+carga   [  22% ] 001/050 VUs  1m45.0s/7m48s  15.75 iters/s
+
+running (1m46.0s), 001/050 VUs, 883 complete and 0 interrupted iterations
+carga   [  23% ] 001/050 VUs  1m46.0s/7m48s  16.49 iters/s
+
+running (1m47.0s), 001/050 VUs, 900 complete and 0 interrupted iterations
+carga   [  23% ] 001/050 VUs  1m47.0s/7m48s  17.25 iters/s
+
+running (1m48.0s), 000/050 VUs, 918 complete and 0 interrupted iterations
+carga   [  23% ] 000/050 VUs  1m48.0s/7m48s  17.97 iters/s
+
+running (1m49.0s), 001/050 VUs, 936 complete and 0 interrupted iterations
+carga   [  23% ] 001/050 VUs  1m49.0s/7m48s  18.75 iters/s
+
+running (1m50.0s), 001/050 VUs, 955 complete and 0 interrupted iterations
+carga   [  23% ] 001/050 VUs  1m50.0s/7m48s  19.49 iters/s
+
+running (1m51.0s), 001/050 VUs, 975 complete and 0 interrupted iterations
+carga   [  24% ] 001/050 VUs  1m51.0s/7m48s  20.25 iters/s
+
+running (1m52.0s), 000/050 VUs, 996 complete and 0 interrupted iterations
+carga   [  24% ] 000/050 VUs  1m52.0s/7m48s  20.97 iters/s
+
+running (1m53.0s), 000/050 VUs, 1017 complete and 0 interrupted iterations
+carga   [  24% ] 000/050 VUs  1m53.0s/7m48s  21.71 iters/s
+
+running (1m54.0s), 001/050 VUs, 1039 complete and 0 interrupted iterations
+carga   [  24% ] 001/050 VUs  1m54.0s/7m48s  22.49 iters/s
+
+running (1m55.0s), 000/050 VUs, 1062 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m55.0s/7m48s  23.22 iters/s
+
+running (1m56.0s), 000/050 VUs, 1086 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m56.0s/7m48s  23.98 iters/s
+
+running (1m57.0s), 000/050 VUs, 1110 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m57.0s/7m48s  24.72 iters/s
+
+running (1m58.0s), 000/050 VUs, 1135 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m58.0s/7m48s  25.46 iters/s
+
+running (1m59.0s), 000/050 VUs, 1161 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m59.0s/7m48s  26.22 iters/s
+
+running (2m00.0s), 001/050 VUs, 1187 complete and 0 interrupted iterations
+carga   [  26% ] 001/050 VUs  2m00.0s/7m48s  26.98 iters/s
+
+running (2m01.0s), 001/050 VUs, 1214 complete and 0 interrupted iterations
+carga   [  26% ] 001/050 VUs  2m01.0s/7m48s  27.00 iters/s
+
+running (2m02.0s), 001/050 VUs, 1241 complete and 0 interrupted iterations
+carga   [  26% ] 001/050 VUs  2m02.0s/7m48s  27.00 iters/s
+
+running (2m03.0s), 001/050 VUs, 1268 complete and 0 interrupted iterations
+carga   [  26% ] 001/050 VUs  2m03.0s/7m48s  27.00 iters/s
+
+running (2m04.0s), 001/050 VUs, 1295 complete and 0 interrupted iterations
+carga   [  26% ] 001/050 VUs  2m04.0s/7m48s  27.00 iters/s
+
+running (2m05.0s), 001/050 VUs, 1322 complete and 0 interrupted iterations
+carga   [  27% ] 001/050 VUs  2m05.0s/7m48s  27.00 iters/s
+
+running (2m06.0s), 001/050 VUs, 1349 complete and 0 interrupted iterations
+carga   [  27% ] 001/050 VUs  2m06.0s/7m48s  27.00 iters/s
+
+running (2m07.0s), 001/050 VUs, 1376 complete and 0 interrupted iterations
+carga   [  27% ] 001/050 VUs  2m07.0s/7m48s  27.00 iters/s
+
+running (2m08.0s), 001/050 VUs, 1403 complete and 0 interrupted iterations
+carga   [  27% ] 001/050 VUs  2m08.0s/7m48s  27.00 iters/s
+
+running (2m09.0s), 001/050 VUs, 1430 complete and 0 interrupted iterations
+carga   [  28% ] 001/050 VUs  2m09.0s/7m48s  27.00 iters/s
+
+running (2m10.0s), 001/050 VUs, 1457 complete and 0 interrupted iterations
+carga   [  28% ] 001/050 VUs  2m10.0s/7m48s  27.00 iters/s
+
+running (2m11.0s), 001/050 VUs, 1484 complete and 0 interrupted iterations
+carga   [  28% ] 001/050 VUs  2m11.0s/7m48s  27.00 iters/s
+
+running (2m12.0s), 001/050 VUs, 1511 complete and 0 interrupted iterations
+carga   [  28% ] 001/050 VUs  2m12.0s/7m48s  27.00 iters/s
+
+running (2m13.0s), 001/050 VUs, 1538 complete and 0 interrupted iterations
+carga   [  28% ] 001/050 VUs  2m13.0s/7m48s  27.00 iters/s
+
+running (2m14.0s), 001/050 VUs, 1565 complete and 0 interrupted iterations
+carga   [  29% ] 001/050 VUs  2m14.0s/7m48s  27.00 iters/s
+
+running (2m15.0s), 001/050 VUs, 1592 complete and 0 interrupted iterations
+carga   [  29% ] 001/050 VUs  2m15.0s/7m48s  27.00 iters/s
+
+running (2m16.0s), 001/050 VUs, 1619 complete and 0 interrupted iterations
+carga   [  29% ] 001/050 VUs  2m16.0s/7m48s  27.00 iters/s
+
+running (2m17.0s), 001/050 VUs, 1646 complete and 0 interrupted iterations
+carga   [  29% ] 001/050 VUs  2m17.0s/7m48s  27.00 iters/s
+
+running (2m18.0s), 001/050 VUs, 1673 complete and 0 interrupted iterations
+carga   [  29% ] 001/050 VUs  2m18.0s/7m48s  27.00 iters/s
+
+running (2m19.0s), 001/050 VUs, 1700 complete and 0 interrupted iterations
+carga   [  30% ] 001/050 VUs  2m19.0s/7m48s  27.00 iters/s
+
+running (2m20.0s), 001/050 VUs, 1727 complete and 0 interrupted iterations
+carga   [  30% ] 001/050 VUs  2m20.0s/7m48s  27.00 iters/s
+
+running (2m21.0s), 001/050 VUs, 1754 complete and 0 interrupted iterations
+carga   [  30% ] 001/050 VUs  2m21.0s/7m48s  27.00 iters/s
+
+running (2m22.0s), 001/050 VUs, 1781 complete and 0 interrupted iterations
+carga   [  30% ] 001/050 VUs  2m22.0s/7m48s  27.00 iters/s
+
+running (2m23.0s), 001/050 VUs, 1808 complete and 0 interrupted iterations
+carga   [  31% ] 001/050 VUs  2m23.0s/7m48s  27.00 iters/s
+
+running (2m24.0s), 001/050 VUs, 1835 complete and 0 interrupted iterations
+carga   [  31% ] 001/050 VUs  2m24.0s/7m48s  27.00 iters/s
+
+running (2m25.0s), 001/050 VUs, 1862 complete and 0 interrupted iterations
+carga   [  31% ] 001/050 VUs  2m25.0s/7m48s  27.00 iters/s
+
+running (2m26.0s), 001/050 VUs, 1889 complete and 0 interrupted iterations
+carga   [  31% ] 001/050 VUs  2m26.0s/7m48s  27.00 iters/s
+
+running (2m27.0s), 001/050 VUs, 1916 complete and 0 interrupted iterations
+carga   [  31% ] 001/050 VUs  2m27.0s/7m48s  27.00 iters/s
+
+running (2m28.0s), 001/050 VUs, 1943 complete and 0 interrupted iterations
+carga   [  32% ] 001/050 VUs  2m28.0s/7m48s  27.00 iters/s
+
+running (2m29.0s), 000/050 VUs, 1971 complete and 0 interrupted iterations
+carga   [  32% ] 000/050 VUs  2m29.0s/7m48s  27.00 iters/s
+
+running (2m30.0s), 001/050 VUs, 1997 complete and 0 interrupted iterations
+carga   [  32% ] 001/050 VUs  2m30.0s/7m48s  27.00 iters/s
+
+running (2m31.0s), 001/050 VUs, 2024 complete and 0 interrupted iterations
+carga   [  32% ] 001/050 VUs  2m31.0s/7m48s  27.00 iters/s
+
+running (2m32.0s), 001/050 VUs, 2051 complete and 0 interrupted iterations
+carga   [  32% ] 001/050 VUs  2m32.0s/7m48s  27.00 iters/s
+
+running (2m33.0s), 000/050 VUs, 2079 complete and 0 interrupted iterations
+carga   [  33% ] 000/050 VUs  2m33.0s/7m48s  27.00 iters/s
+
+running (2m34.0s), 001/050 VUs, 2105 complete and 0 interrupted iterations
+carga   [  33% ] 001/050 VUs  2m34.0s/7m48s  27.00 iters/s
+
+running (2m35.0s), 001/050 VUs, 2132 complete and 0 interrupted iterations
+carga   [  33% ] 001/050 VUs  2m35.0s/7m48s  27.00 iters/s
+
+running (2m36.0s), 001/050 VUs, 2159 complete and 0 interrupted iterations
+carga   [  33% ] 001/050 VUs  2m36.0s/7m48s  27.00 iters/s
+
+running (2m37.0s), 001/050 VUs, 2186 complete and 0 interrupted iterations
+carga   [  34% ] 001/050 VUs  2m37.0s/7m48s  27.00 iters/s
+
+running (2m38.0s), 001/050 VUs, 2213 complete and 0 interrupted iterations
+carga   [  34% ] 001/050 VUs  2m38.0s/7m48s  27.00 iters/s
+
+running (2m39.0s), 001/050 VUs, 2240 complete and 0 interrupted iterations
+carga   [  34% ] 001/050 VUs  2m39.0s/7m48s  27.00 iters/s
+
+running (2m40.0s), 001/050 VUs, 2267 complete and 0 interrupted iterations
+carga   [  34% ] 001/050 VUs  2m40.0s/7m48s  27.00 iters/s
+
+running (2m41.0s), 001/050 VUs, 2294 complete and 0 interrupted iterations
+carga   [  34% ] 001/050 VUs  2m41.0s/7m48s  27.00 iters/s
+
+running (2m42.0s), 001/050 VUs, 2321 complete and 0 interrupted iterations
+carga   [  35% ] 001/050 VUs  2m42.0s/7m48s  27.00 iters/s
+
+running (2m43.0s), 001/050 VUs, 2348 complete and 0 interrupted iterations
+carga   [  35% ] 001/050 VUs  2m43.0s/7m48s  27.00 iters/s
+
+running (2m44.0s), 001/050 VUs, 2375 complete and 0 interrupted iterations
+carga   [  35% ] 001/050 VUs  2m44.0s/7m48s  27.00 iters/s
+
+running (2m45.0s), 001/050 VUs, 2402 complete and 0 interrupted iterations
+carga   [  35% ] 001/050 VUs  2m45.0s/7m48s  27.00 iters/s
+
+running (2m46.0s), 001/050 VUs, 2429 complete and 0 interrupted iterations
+carga   [  35% ] 001/050 VUs  2m46.0s/7m48s  27.00 iters/s
+
+running (2m47.0s), 001/050 VUs, 2456 complete and 0 interrupted iterations
+carga   [  36% ] 001/050 VUs  2m47.0s/7m48s  27.00 iters/s
+
+running (2m48.0s), 001/050 VUs, 2483 complete and 0 interrupted iterations
+carga   [  36% ] 001/050 VUs  2m48.0s/7m48s  27.00 iters/s
+
+running (2m49.0s), 001/050 VUs, 2510 complete and 0 interrupted iterations
+carga   [  36% ] 001/050 VUs  2m49.0s/7m48s  27.00 iters/s
+
+running (2m50.0s), 001/050 VUs, 2537 complete and 0 interrupted iterations
+carga   [  36% ] 001/050 VUs  2m50.0s/7m48s  27.00 iters/s
+
+running (2m51.0s), 001/050 VUs, 2564 complete and 0 interrupted iterations
+carga   [  37% ] 001/050 VUs  2m51.0s/7m48s  27.00 iters/s
+
+running (2m52.0s), 001/050 VUs, 2591 complete and 0 interrupted iterations
+carga   [  37% ] 001/050 VUs  2m52.0s/7m48s  27.00 iters/s
+
+running (2m53.0s), 001/050 VUs, 2618 complete and 0 interrupted iterations
+carga   [  37% ] 001/050 VUs  2m53.0s/7m48s  27.00 iters/s
+
+running (2m54.0s), 001/050 VUs, 2645 complete and 0 interrupted iterations
+carga   [  37% ] 001/050 VUs  2m54.0s/7m48s  27.00 iters/s
+
+running (2m55.0s), 001/050 VUs, 2672 complete and 0 interrupted iterations
+carga   [  37% ] 001/050 VUs  2m55.0s/7m48s  27.00 iters/s
+
+running (2m56.0s), 001/050 VUs, 2699 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  2m56.0s/7m48s  27.00 iters/s
+
+running (2m57.0s), 001/050 VUs, 2726 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  2m57.0s/7m48s  27.00 iters/s
+
+running (2m58.0s), 001/050 VUs, 2753 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  2m58.0s/7m48s  27.00 iters/s
+
+running (2m59.0s), 001/050 VUs, 2780 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  2m59.0s/7m48s  27.00 iters/s
+
+running (3m00.0s), 001/050 VUs, 2807 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  3m00.0s/7m48s  27.00 iters/s
+
+running (3m01.0s), 001/050 VUs, 2834 complete and 0 interrupted iterations
+carga   [  39% ] 001/050 VUs  3m01.0s/7m48s  27.00 iters/s
+
+running (3m02.0s), 001/050 VUs, 2861 complete and 0 interrupted iterations
+carga   [  39% ] 001/050 VUs  3m02.0s/7m48s  27.00 iters/s
+
+running (3m03.0s), 001/050 VUs, 2888 complete and 0 interrupted iterations
+carga   [  39% ] 001/050 VUs  3m03.0s/7m48s  27.00 iters/s
+
+running (3m04.0s), 001/050 VUs, 2915 complete and 0 interrupted iterations
+carga   [  39% ] 001/050 VUs  3m04.0s/7m48s  27.00 iters/s
+
+running (3m05.0s), 001/050 VUs, 2942 complete and 0 interrupted iterations
+carga   [  40% ] 001/050 VUs  3m05.0s/7m48s  27.00 iters/s
+
+running (3m06.0s), 001/050 VUs, 2969 complete and 0 interrupted iterations
+carga   [  40% ] 001/050 VUs  3m06.0s/7m48s  27.00 iters/s
+
+running (3m07.0s), 001/050 VUs, 2996 complete and 0 interrupted iterations
+carga   [  40% ] 001/050 VUs  3m07.0s/7m48s  27.00 iters/s
+
+running (3m08.0s), 001/050 VUs, 3023 complete and 0 interrupted iterations
+carga   [  40% ] 001/050 VUs  3m08.0s/7m48s  27.00 iters/s
+
+running (3m09.0s), 001/050 VUs, 3050 complete and 0 interrupted iterations
+carga   [  40% ] 001/050 VUs  3m09.0s/7m48s  27.00 iters/s
+
+running (3m10.0s), 001/050 VUs, 3077 complete and 0 interrupted iterations
+carga   [  41% ] 001/050 VUs  3m10.0s/7m48s  27.00 iters/s
+
+running (3m11.0s), 001/050 VUs, 3104 complete and 0 interrupted iterations
+carga   [  41% ] 001/050 VUs  3m11.0s/7m48s  27.00 iters/s
+
+running (3m12.0s), 001/050 VUs, 3131 complete and 0 interrupted iterations
+carga   [  41% ] 001/050 VUs  3m12.0s/7m48s  27.00 iters/s
+
+running (3m13.0s), 001/050 VUs, 3158 complete and 0 interrupted iterations
+carga   [  41% ] 001/050 VUs  3m13.0s/7m48s  27.00 iters/s
+
+running (3m14.0s), 001/050 VUs, 3185 complete and 0 interrupted iterations
+carga   [  41% ] 001/050 VUs  3m14.0s/7m48s  27.00 iters/s
+
+running (3m15.0s), 001/050 VUs, 3212 complete and 0 interrupted iterations
+carga   [  42% ] 001/050 VUs  3m15.0s/7m48s  27.00 iters/s
+
+running (3m16.0s), 001/050 VUs, 3239 complete and 0 interrupted iterations
+carga   [  42% ] 001/050 VUs  3m16.0s/7m48s  27.00 iters/s
+
+running (3m17.0s), 001/050 VUs, 3266 complete and 0 interrupted iterations
+carga   [  42% ] 001/050 VUs  3m17.0s/7m48s  27.00 iters/s
+
+running (3m18.0s), 001/050 VUs, 3293 complete and 0 interrupted iterations
+carga   [  42% ] 001/050 VUs  3m18.0s/7m48s  27.00 iters/s
+
+running (3m19.0s), 001/050 VUs, 3320 complete and 0 interrupted iterations
+carga   [  43% ] 001/050 VUs  3m19.0s/7m48s  27.00 iters/s
+
+running (3m20.0s), 001/050 VUs, 3347 complete and 0 interrupted iterations
+carga   [  43% ] 001/050 VUs  3m20.0s/7m48s  27.00 iters/s
+
+running (3m21.0s), 001/050 VUs, 3374 complete and 0 interrupted iterations
+carga   [  43% ] 001/050 VUs  3m21.0s/7m48s  27.00 iters/s
+
+running (3m22.0s), 001/050 VUs, 3401 complete and 0 interrupted iterations
+carga   [  43% ] 001/050 VUs  3m22.0s/7m48s  27.00 iters/s
+
+running (3m23.0s), 001/050 VUs, 3428 complete and 0 interrupted iterations
+carga   [  43% ] 001/050 VUs  3m23.0s/7m48s  27.00 iters/s
+
+running (3m24.0s), 001/050 VUs, 3455 complete and 0 interrupted iterations
+carga   [  44% ] 001/050 VUs  3m24.0s/7m48s  27.00 iters/s
+
+running (3m25.0s), 001/050 VUs, 3482 complete and 0 interrupted iterations
+carga   [  44% ] 001/050 VUs  3m25.0s/7m48s  27.00 iters/s
+
+running (3m26.0s), 001/050 VUs, 3509 complete and 0 interrupted iterations
+carga   [  44% ] 001/050 VUs  3m26.0s/7m48s  27.00 iters/s
+
+running (3m27.0s), 001/050 VUs, 3536 complete and 0 interrupted iterations
+carga   [  44% ] 001/050 VUs  3m27.0s/7m48s  27.00 iters/s
+
+running (3m28.0s), 001/050 VUs, 3563 complete and 0 interrupted iterations
+carga   [  44% ] 001/050 VUs  3m28.0s/7m48s  27.00 iters/s
+
+running (3m29.0s), 001/050 VUs, 3590 complete and 0 interrupted iterations
+carga   [  45% ] 001/050 VUs  3m29.0s/7m48s  27.00 iters/s
+
+running (3m30.0s), 001/050 VUs, 3617 complete and 0 interrupted iterations
+carga   [  45% ] 001/050 VUs  3m30.0s/7m48s  27.00 iters/s
+
+running (3m31.0s), 001/050 VUs, 3644 complete and 0 interrupted iterations
+carga   [  45% ] 001/050 VUs  3m31.0s/7m48s  27.00 iters/s
+
+running (3m32.0s), 001/050 VUs, 3671 complete and 0 interrupted iterations
+carga   [  45% ] 001/050 VUs  3m32.0s/7m48s  27.00 iters/s
+
+running (3m33.0s), 001/050 VUs, 3698 complete and 0 interrupted iterations
+carga   [  46% ] 001/050 VUs  3m33.0s/7m48s  27.00 iters/s
+
+running (3m34.0s), 001/050 VUs, 3725 complete and 0 interrupted iterations
+carga   [  46% ] 001/050 VUs  3m34.0s/7m48s  27.00 iters/s
+
+running (3m35.0s), 001/050 VUs, 3752 complete and 0 interrupted iterations
+carga   [  46% ] 001/050 VUs  3m35.0s/7m48s  27.00 iters/s
+
+running (3m36.0s), 001/050 VUs, 3779 complete and 0 interrupted iterations
+carga   [  46% ] 001/050 VUs  3m36.0s/7m48s  27.00 iters/s
+
+running (3m37.0s), 001/050 VUs, 3807 complete and 0 interrupted iterations
+carga   [  46% ] 001/050 VUs  3m37.0s/7m48s  28.56 iters/s
+
+running (3m38.0s), 001/050 VUs, 3836 complete and 0 interrupted iterations
+carga   [  47% ] 001/050 VUs  3m38.0s/7m48s  30.12 iters/s
+
+running (3m39.0s), 001/050 VUs, 3867 complete and 0 interrupted iterations
+carga   [  47% ] 001/050 VUs  3m39.0s/7m48s  31.71 iters/s
+
+running (3m40.0s), 000/050 VUs, 3900 complete and 0 interrupted iterations
+carga   [  47% ] 000/050 VUs  3m40.0s/7m48s  33.27 iters/s
+
+running (3m41.0s), 001/050 VUs, 3934 complete and 0 interrupted iterations
+carga   [  47% ] 001/050 VUs  3m41.0s/7m48s  34.89 iters/s
+
+running (3m42.0s), 000/050 VUs, 3970 complete and 0 interrupted iterations
+carga   [  47% ] 000/050 VUs  3m42.0s/7m48s  36.45 iters/s
+
+running (3m43.0s), 000/050 VUs, 4007 complete and 0 interrupted iterations
+carga   [  48% ] 000/050 VUs  3m43.0s/7m48s  38.02 iters/s
+
+running (3m44.0s), 000/050 VUs, 4046 complete and 0 interrupted iterations
+carga   [  48% ] 000/050 VUs  3m44.0s/7m48s  39.61 iters/s
+
+running (3m45.0s), 001/050 VUs, 4086 complete and 0 interrupted iterations
+carga   [  48% ] 001/050 VUs  3m45.0s/7m48s  41.22 iters/s
+
+running (3m46.0s), 001/050 VUs, 4128 complete and 0 interrupted iterations
+carga   [  48% ] 001/050 VUs  3m46.0s/7m48s  42.80 iters/s
+
+running (3m47.0s), 000/050 VUs, 4172 complete and 0 interrupted iterations
+carga   [  48% ] 000/050 VUs  3m47.0s/7m48s  44.36 iters/s
+
+running (3m48.0s), 001/050 VUs, 4216 complete and 0 interrupted iterations
+carga   [  49% ] 001/050 VUs  3m48.0s/7m48s  45.94 iters/s
+
+running (3m49.0s), 001/050 VUs, 4263 complete and 0 interrupted iterations
+carga   [  49% ] 001/050 VUs  3m49.0s/7m48s  47.53 iters/s
+
+running (3m50.0s), 000/050 VUs, 4312 complete and 0 interrupted iterations
+carga   [  49% ] 000/050 VUs  3m50.0s/7m48s  49.11 iters/s
+
+running (3m51.0s), 001/050 VUs, 4361 complete and 0 interrupted iterations
+carga   [  49% ] 001/050 VUs  3m51.0s/7m48s  50.69 iters/s
+
+running (3m52.0s), 001/050 VUs, 4413 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m52.0s/7m48s  52.29 iters/s
+
+running (3m53.0s), 001/050 VUs, 4466 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m53.0s/7m48s  53.87 iters/s
+
+running (3m54.0s), 001/050 VUs, 4521 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m54.0s/7m48s  55.47 iters/s
+
+running (3m55.0s), 001/050 VUs, 4577 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m55.0s/7m48s  57.04 iters/s
+
+running (3m56.0s), 001/050 VUs, 4635 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m56.0s/7m48s  58.63 iters/s
+
+running (3m57.0s), 001/050 VUs, 4694 complete and 0 interrupted iterations
+carga   [  51% ] 001/050 VUs  3m57.0s/7m48s  60.20 iters/s
+
+running (3m58.0s), 004/050 VUs, 4752 complete and 0 interrupted iterations
+carga   [  51% ] 004/050 VUs  3m58.0s/7m48s  61.79 iters/s
+
+running (3m59.0s), 034/050 VUs, 4785 complete and 0 interrupted iterations
+carga   [  51% ] 034/050 VUs  3m59.0s/7m48s  63.38 iters/s
+
+running (4m00.0s), 054/054 VUs, 4825 complete and 0 interrupted iterations
+carga   [  51% ] 054/054 VUs  4m00.0s/7m48s  64.96 iters/s
+
+running (4m01.0s), 064/065 VUs, 4869 complete and 0 interrupted iterations
+carga   [  51% ] 064/065 VUs  4m01.0s/7m48s  65.00 iters/s
+
+running (4m02.0s), 076/076 VUs, 4911 complete and 0 interrupted iterations
+carga   [  52% ] 076/076 VUs  4m02.0s/7m48s  65.00 iters/s
+
+running (4m03.0s), 085/087 VUs, 4956 complete and 0 interrupted iterations
+carga   [  52% ] 085/087 VUs  4m03.0s/7m48s  65.00 iters/s
+
+running (4m04.0s), 093/095 VUs, 5005 complete and 0 interrupted iterations
+carga   [  52% ] 093/095 VUs  4m04.0s/7m48s  65.00 iters/s
+
+running (4m05.0s), 102/104 VUs, 5052 complete and 0 interrupted iterations
+carga   [  52% ] 102/104 VUs  4m05.0s/7m48s  65.00 iters/s
+
+running (4m06.0s), 098/106 VUs, 5119 complete and 0 interrupted iterations
+carga   [  53% ] 098/106 VUs  4m06.0s/7m48s  65.00 iters/s
+
+running (4m07.0s), 105/108 VUs, 5175 complete and 0 interrupted iterations
+carga   [  53% ] 105/108 VUs  4m07.0s/7m48s  65.00 iters/s
+
+running (4m08.0s), 109/111 VUs, 5233 complete and 0 interrupted iterations
+carga   [  53% ] 109/111 VUs  4m08.0s/7m48s  65.00 iters/s
+
+running (4m09.0s), 115/120 VUs, 5283 complete and 0 interrupted iterations
+carga   [  53% ] 115/120 VUs  4m09.0s/7m48s  65.00 iters/s
+
+running (4m10.0s), 129/130 VUs, 5324 complete and 0 interrupted iterations
+carga   [  53% ] 129/130 VUs  4m10.0s/7m48s  65.00 iters/s
+
+running (4m11.0s), 136/138 VUs, 5374 complete and 0 interrupted iterations
+carga   [  54% ] 136/138 VUs  4m11.0s/7m48s  65.00 iters/s
+
+running (4m12.0s), 151/152 VUs, 5410 complete and 0 interrupted iterations
+carga   [  54% ] 151/152 VUs  4m12.0s/7m48s  65.00 iters/s
+
+running (4m13.0s), 163/163 VUs, 5452 complete and 0 interrupted iterations
+carga   [  54% ] 163/163 VUs  4m13.0s/7m48s  65.00 iters/s
+
+running (4m14.0s), 172/174 VUs, 5497 complete and 0 interrupted iterations
+carga   [  54% ] 172/174 VUs  4m14.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:34:27Z" level=warning msg="The test has generated metrics with 100009 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+running (4m15.0s), 180/184 VUs, 5544 complete and 0 interrupted iterations
+carga   [  54% ] 180/184 VUs  4m15.0s/7m48s  65.00 iters/s
+
+running (4m16.0s), 179/187 VUs, 5607 complete and 0 interrupted iterations
+carga   [  55% ] 179/187 VUs  4m16.0s/7m48s  65.00 iters/s
+
+running (4m17.0s), 188/188 VUs, 5662 complete and 0 interrupted iterations
+carga   [  55% ] 188/188 VUs  4m17.0s/7m48s  65.00 iters/s
+
+running (4m18.0s), 192/197 VUs, 5714 complete and 0 interrupted iterations
+carga   [  55% ] 192/197 VUs  4m18.0s/7m48s  65.00 iters/s
+
+running (4m19.0s), 208/208 VUs, 5752 complete and 0 interrupted iterations
+carga   [  55% ] 208/208 VUs  4m19.0s/7m48s  65.00 iters/s
+
+running (4m20.0s), 220/221 VUs, 5792 complete and 0 interrupted iterations
+carga   [  56% ] 220/221 VUs  4m20.0s/7m48s  65.00 iters/s
+
+running (4m21.0s), 229/231 VUs, 5838 complete and 0 interrupted iterations
+carga   [  56% ] 229/231 VUs  4m21.0s/7m48s  65.00 iters/s
+
+running (4m22.0s), 235/242 VUs, 5886 complete and 0 interrupted iterations
+carga   [  56% ] 235/242 VUs  4m22.0s/7m48s  65.00 iters/s
+
+running (4m23.0s), 247/247 VUs, 5934 complete and 0 interrupted iterations
+carga   [  56% ] 247/247 VUs  4m23.0s/7m48s  65.00 iters/s
+
+running (4m24.0s), 255/255 VUs, 5983 complete and 0 interrupted iterations
+carga   [  56% ] 255/255 VUs  4m24.0s/7m48s  65.00 iters/s
+
+running (4m25.0s), 260/264 VUs, 6034 complete and 0 interrupted iterations
+carga   [  57% ] 260/264 VUs  4m25.0s/7m48s  65.00 iters/s
+
+running (4m26.0s), 273/273 VUs, 6077 complete and 0 interrupted iterations
+carga   [  57% ] 273/273 VUs  4m26.0s/7m48s  65.00 iters/s
+
+running (4m27.0s), 274/278 VUs, 6136 complete and 0 interrupted iterations
+carga   [  57% ] 274/278 VUs  4m27.0s/7m48s  65.00 iters/s
+
+running (4m28.0s), 285/287 VUs, 6181 complete and 0 interrupted iterations
+carga   [  57% ] 285/287 VUs  4m28.0s/7m48s  65.00 iters/s
+
+running (4m29.0s), 293/294 VUs, 6231 complete and 0 interrupted iterations
+carga   [  57% ] 293/294 VUs  4m29.0s/7m48s  65.00 iters/s
+
+running (4m30.0s), 294/299 VUs, 6290 complete and 0 interrupted iterations
+carga   [  58% ] 294/299 VUs  4m30.0s/7m48s  65.00 iters/s
+
+running (4m31.0s), 296/306 VUs, 6346 complete and 0 interrupted iterations
+carga   [  58% ] 296/306 VUs  4m31.0s/7m48s  65.00 iters/s
+
+running (4m32.0s), 316/316 VUs, 6381 complete and 0 interrupted iterations
+carga   [  58% ] 316/316 VUs  4m32.0s/7m48s  65.00 iters/s
+
+running (4m33.0s), 327/330 VUs, 6421 complete and 0 interrupted iterations
+carga   [  58% ] 327/330 VUs  4m33.0s/7m48s  65.00 iters/s
+
+running (4m34.0s), 333/339 VUs, 6471 complete and 0 interrupted iterations
+carga   [  59% ] 333/339 VUs  4m34.0s/7m48s  65.00 iters/s
+
+running (4m35.0s), 343/343 VUs, 6522 complete and 0 interrupted iterations
+carga   [  59% ] 343/343 VUs  4m35.0s/7m48s  65.00 iters/s
+
+running (4m36.0s), 354/355 VUs, 6564 complete and 0 interrupted iterations
+carga   [  59% ] 354/355 VUs  4m36.0s/7m48s  65.00 iters/s
+
+running (4m37.0s), 349/359 VUs, 6630 complete and 0 interrupted iterations
+carga   [  59% ] 349/359 VUs  4m37.0s/7m48s  65.00 iters/s
+
+running (4m38.0s), 359/364 VUs, 6680 complete and 0 interrupted iterations
+carga   [  59% ] 359/364 VUs  4m38.0s/7m48s  65.00 iters/s
+
+running (4m39.0s), 376/376 VUs, 6716 complete and 0 interrupted iterations
+carga   [  60% ] 376/376 VUs  4m39.0s/7m48s  65.00 iters/s
+
+running (4m40.0s), 388/389 VUs, 6756 complete and 0 interrupted iterations
+carga   [  60% ] 388/389 VUs  4m40.0s/7m48s  65.00 iters/s
+
+running (4m41.0s), 389/397 VUs, 6812 complete and 0 interrupted iterations
+carga   [  60% ] 389/397 VUs  4m41.0s/7m48s  65.00 iters/s
+
+running (4m42.0s), 409/409 VUs, 6845 complete and 0 interrupted iterations
+carga   [  60% ] 409/409 VUs  4m42.0s/7m48s  65.00 iters/s
+
+running (4m43.0s), 419/420 VUs, 6889 complete and 0 interrupted iterations
+carga   [  60% ] 419/420 VUs  4m43.0s/7m48s  65.00 iters/s
+
+running (4m44.0s), 435/436 VUs, 6922 complete and 0 interrupted iterations
+carga   [  61% ] 435/436 VUs  4m44.0s/7m48s  65.00 iters/s
+
+running (4m45.0s), 445/446 VUs, 6967 complete and 0 interrupted iterations
+carga   [  61% ] 445/446 VUs  4m45.0s/7m48s  65.00 iters/s
+
+running (4m46.0s), 442/449 VUs, 7032 complete and 0 interrupted iterations
+carga   [  61% ] 442/449 VUs  4m46.0s/7m48s  65.00 iters/s
+
+running (4m47.0s), 439/449 VUs, 7100 complete and 0 interrupted iterations
+carga   [  61% ] 439/449 VUs  4m47.0s/7m48s  65.00 iters/s
+
+running (4m48.0s), 450/450 VUs, 7153 complete and 0 interrupted iterations
+carga   [  62% ] 450/450 VUs  4m48.0s/7m48s  65.00 iters/s
+
+running (4m49.0s), 459/460 VUs, 7199 complete and 0 interrupted iterations
+carga   [  62% ] 459/460 VUs  4m49.0s/7m48s  65.00 iters/s
+
+running (4m50.0s), 470/471 VUs, 7242 complete and 0 interrupted iterations
+carga   [  62% ] 470/471 VUs  4m50.0s/7m48s  65.00 iters/s
+
+running (4m51.0s), 476/477 VUs, 7295 complete and 0 interrupted iterations
+carga   [  62% ] 476/477 VUs  4m51.0s/7m48s  65.00 iters/s
+
+running (4m52.0s), 483/485 VUs, 7345 complete and 0 interrupted iterations
+carga   [  62% ] 483/485 VUs  4m52.0s/7m48s  65.00 iters/s
+
+running (4m53.0s), 492/493 VUs, 7393 complete and 0 interrupted iterations
+carga   [  63% ] 492/493 VUs  4m53.0s/7m48s  65.00 iters/s
+
+running (4m54.0s), 499/501 VUs, 7443 complete and 0 interrupted iterations
+carga   [  63% ] 499/501 VUs  4m54.0s/7m48s  65.00 iters/s
+
+running (4m55.0s), 511/511 VUs, 7486 complete and 0 interrupted iterations
+carga   [  63% ] 511/511 VUs  4m55.0s/7m48s  65.00 iters/s
+
+running (4m56.0s), 527/528 VUs, 7518 complete and 0 interrupted iterations
+carga   [  63% ] 527/528 VUs  4m56.0s/7m48s  65.00 iters/s
+
+running (4m57.0s), 515/531 VUs, 7592 complete and 0 interrupted iterations
+carga   [  63% ] 515/531 VUs  4m57.0s/7m48s  65.00 iters/s
+
+running (4m58.0s), 524/531 VUs, 7648 complete and 0 interrupted iterations
+carga   [  64% ] 524/531 VUs  4m58.0s/7m48s  65.00 iters/s
+
+running (4m59.0s), 525/534 VUs, 7709 complete and 0 interrupted iterations
+carga   [  64% ] 525/534 VUs  4m59.0s/7m48s  65.00 iters/s
+
+running (5m00.0s), 539/540 VUs, 7754 complete and 0 interrupted iterations
+carga   [  64% ] 539/540 VUs  5m00.0s/7m48s  65.00 iters/s
+
+running (5m01.0s), 539/547 VUs, 7812 complete and 0 interrupted iterations
+carga   [  64% ] 539/547 VUs  5m01.0s/7m48s  65.00 iters/s
+
+running (5m02.0s), 551/556 VUs, 7856 complete and 0 interrupted iterations
+carga   [  65% ] 551/556 VUs  5m02.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41442->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": EOF"
+time="2026-12-09T00:35:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": EOF"
+time="2026-12-09T00:35:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": EOF"
+time="2026-12-09T00:35:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": EOF"
+time="2026-12-09T00:35:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": EOF"
+
+running (5m03.0s), 553/557 VUs, 7918 complete and 0 interrupted iterations
+carga   [  65% ] 553/557 VUs  5m03.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41564->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m04.0s), 564/566 VUs, 7963 complete and 0 interrupted iterations
+carga   [  65% ] 564/566 VUs  5m04.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41568->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m05.0s), 570/573 VUs, 8015 complete and 0 interrupted iterations
+carga   [  65% ] 570/573 VUs  5m05.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41774->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m06.0s), 581/583 VUs, 8059 complete and 0 interrupted iterations
+carga   [  65% ] 581/583 VUs  5m06.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:19Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41770->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m07.0s), 587/591 VUs, 8111 complete and 0 interrupted iterations
+carga   [  66% ] 587/591 VUs  5m07.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:20Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41888->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m08.0s), 597/598 VUs, 8158 complete and 0 interrupted iterations
+carga   [  66% ] 597/598 VUs  5m08.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41854->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:22Z" level=warning msg="Insufficient VUs, reached 600 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=carga
+
+running (5m09.0s), 600/600 VUs, 8217 complete and 0 interrupted iterations
+carga   [  66% ] 600/600 VUs  5m09.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41884->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m10.0s), 600/600 VUs, 8274 complete and 0 interrupted iterations
+carga   [  66% ] 600/600 VUs  5m10.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41828->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m11.0s), 597/600 VUs, 8332 complete and 0 interrupted iterations
+carga   [  66% ] 597/600 VUs  5m11.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41842->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m12.0s), 600/600 VUs, 8380 complete and 0 interrupted iterations
+carga   [  67% ] 600/600 VUs  5m12.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:41964->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m13.0s), 597/600 VUs, 8436 complete and 0 interrupted iterations
+carga   [  67% ] 597/600 VUs  5m13.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:26Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:26Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:26Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:26Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:26Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:36714->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m14.0s), 596/600 VUs, 8499 complete and 0 interrupted iterations
+carga   [  67% ] 596/600 VUs  5m14.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:36718->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m15.0s), 600/600 VUs, 8546 complete and 0 interrupted iterations
+carga   [  67% ] 600/600 VUs  5m15.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:36946->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m16.0s), 600/600 VUs, 8592 complete and 0 interrupted iterations
+carga   [  68% ] 600/600 VUs  5m16.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:29Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:36878->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m17.0s), 590/600 VUs, 8664 complete and 0 interrupted iterations
+carga   [  68% ] 590/600 VUs  5m17.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:30Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:30Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:30Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:37036->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:30Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:30Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:31Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:31Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m18.0s), 600/600 VUs, 8716 complete and 0 interrupted iterations
+carga   [  68% ] 600/600 VUs  5m18.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:31Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:31Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:37074->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:32Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:32Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m19.0s), 593/600 VUs, 8769 complete and 0 interrupted iterations
+carga   [  68% ] 593/600 VUs  5m19.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:32Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:37032->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:32Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m20.0s), 598/600 VUs, 8821 complete and 0 interrupted iterations
+carga   [  68% ] 598/600 VUs  5m20.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:33Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:33Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:37020->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m21.0s), 596/600 VUs, 8882 complete and 0 interrupted iterations
+carga   [  69% ] 596/600 VUs  5m21.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:34Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:37150->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m22.0s), 599/600 VUs, 8938 complete and 0 interrupted iterations
+carga   [  69% ] 599/600 VUs  5m22.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:35Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:36942->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m23.0s), 600/600 VUs, 8985 complete and 0 interrupted iterations
+carga   [  69% ] 600/600 VUs  5m23.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:36Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:36Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:36Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:36Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:36Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42226->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m24.0s), 595/600 VUs, 9049 complete and 0 interrupted iterations
+carga   [  69% ] 595/600 VUs  5m24.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42258->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:37Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m25.0s), 591/600 VUs, 9113 complete and 0 interrupted iterations
+carga   [  69% ] 591/600 VUs  5m25.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:38Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42380->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:39Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m26.0s), 599/600 VUs, 9162 complete and 0 interrupted iterations
+carga   [  70% ] 599/600 VUs  5m26.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:39Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:39Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:39Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:40Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m27.0s), 596/600 VUs, 9211 complete and 0 interrupted iterations
+carga   [  70% ] 596/600 VUs  5m27.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:40Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:40Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:40Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42246->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:40Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:41Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:41Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:41Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m28.0s), 599/600 VUs, 9264 complete and 0 interrupted iterations
+carga   [  70% ] 599/600 VUs  5m28.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:41Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:41Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:42Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m29.0s), 599/600 VUs, 9317 complete and 0 interrupted iterations
+carga   [  70% ] 599/600 VUs  5m29.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:42Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:42Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:42Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42514->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m30.0s), 600/600 VUs, 9356 complete and 0 interrupted iterations
+carga   [  71% ] 600/600 VUs  5m30.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:43Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42452->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:43Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:43Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m31.0s), 596/600 VUs, 9418 complete and 0 interrupted iterations
+carga   [  71% ] 596/600 VUs  5m31.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:44Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42610->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:45Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m32.0s), 597/600 VUs, 9475 complete and 0 interrupted iterations
+carga   [  71% ] 597/600 VUs  5m32.0s/7m48s  65.00 iters/s
+
+running (5m33.0s), 597/600 VUs, 9533 complete and 0 interrupted iterations
+carga   [  71% ] 597/600 VUs  5m33.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:46Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:46Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:46Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m34.0s), 599/600 VUs, 9582 complete and 0 interrupted iterations
+carga   [  71% ] 599/600 VUs  5m34.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:47Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:42530->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m35.0s), 594/600 VUs, 9652 complete and 0 interrupted iterations
+carga   [  72% ] 594/600 VUs  5m35.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:39590->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m36.0s), 594/600 VUs, 9708 complete and 0 interrupted iterations
+carga   [  72% ] 594/600 VUs  5m36.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:49Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:49Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:49Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:49Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:39766->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m37.0s), 600/600 VUs, 9764 complete and 0 interrupted iterations
+carga   [  72% ] 600/600 VUs  5m37.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:50Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:50Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:50Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:50Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:39840->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:50Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:51Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:51Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:51Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m38.0s), 596/600 VUs, 9821 complete and 0 interrupted iterations
+carga   [  72% ] 596/600 VUs  5m38.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:51Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:51Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:52Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m39.0s), 596/600 VUs, 9874 complete and 0 interrupted iterations
+carga   [  72% ] 596/600 VUs  5m39.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:52Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:52Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:52Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:39852->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m40.0s), 596/600 VUs, 9925 complete and 0 interrupted iterations
+carga   [  73% ] 596/600 VUs  5m40.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:53Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:53Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:53Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:39816->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:54Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m41.0s), 599/600 VUs, 9980 complete and 0 interrupted iterations
+carga   [  73% ] 599/600 VUs  5m41.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:54Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:39694->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:55Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:55Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m42.0s), 595/600 VUs, 10037 complete and 0 interrupted iterations
+carga   [  73% ] 595/600 VUs  5m42.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:55Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:39954->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m43.0s), 600/600 VUs, 10085 complete and 0 interrupted iterations
+carga   [  73% ] 600/600 VUs  5m43.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53672->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m44.0s), 597/600 VUs, 10143 complete and 0 interrupted iterations
+carga   [  73% ] 597/600 VUs  5m44.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:57Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53786->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m45.0s), 593/600 VUs, 10212 complete and 0 interrupted iterations
+carga   [  74% ] 593/600 VUs  5m45.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53874->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:35:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m46.0s), 586/600 VUs, 10284 complete and 0 interrupted iterations
+carga   [  74% ] 586/600 VUs  5m46.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:35:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:35:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53792->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m47.0s), 591/600 VUs, 10344 complete and 0 interrupted iterations
+carga   [  74% ] 591/600 VUs  5m47.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:00Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:00Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:00Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:00Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53960->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:01Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:01Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m48.0s), 589/600 VUs, 10411 complete and 0 interrupted iterations
+carga   [  74% ] 589/600 VUs  5m48.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:01Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:01Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:02Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:02Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53808->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m49.0s), 598/600 VUs, 10456 complete and 0 interrupted iterations
+carga   [  75% ] 598/600 VUs  5m49.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:02Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:02Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:02Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53784->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:03Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:03Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m50.0s), 593/600 VUs, 10521 complete and 0 interrupted iterations
+carga   [  75% ] 593/600 VUs  5m50.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:04Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:54052->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:04Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:04Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:04Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:04Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m51.0s), 591/600 VUs, 10573 complete and 0 interrupted iterations
+carga   [  75% ] 591/600 VUs  5m51.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:04Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:53768->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:05Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m52.0s), 597/600 VUs, 10621 complete and 0 interrupted iterations
+carga   [  75% ] 597/600 VUs  5m52.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:05Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:06Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:54126->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m53.0s), 598/600 VUs, 10676 complete and 0 interrupted iterations
+carga   [  75% ] 598/600 VUs  5m53.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:06Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:06Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:46482->127.0.0.1:30003: read: connection reset by peer"
+
+running (5m54.0s), 597/600 VUs, 10729 complete and 0 interrupted iterations
+carga   [  76% ] 597/600 VUs  5m54.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:07Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m55.0s), 600/600 VUs, 10791 complete and 0 interrupted iterations
+carga   [  76% ] 600/600 VUs  5m55.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:09Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m56.0s), 598/600 VUs, 10852 complete and 0 interrupted iterations
+carga   [  76% ] 598/600 VUs  5m56.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:09Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:09Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:09Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:09Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:09Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:10Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m57.0s), 588/600 VUs, 10922 complete and 0 interrupted iterations
+carga   [  76% ] 588/600 VUs  5m57.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:10Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:10Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m58.0s), 582/600 VUs, 10993 complete and 0 interrupted iterations
+carga   [  76% ] 582/600 VUs  5m58.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:46564->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:12Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:12Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (5m59.0s), 599/600 VUs, 11041 complete and 0 interrupted iterations
+carga   [  77% ] 599/600 VUs  5m59.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:12Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:12Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:13Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m00.0s), 595/600 VUs, 11100 complete and 0 interrupted iterations
+carga   [  77% ] 595/600 VUs  6m00.0s/7m48s  65.00 iters/s
+time="2026-12-09T00:36:13Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:14Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m01.0s), 600/600 VUs, 11140 complete and 0 interrupted iterations
+carga   [  77% ] 600/600 VUs  6m01.0s/7m48s  60.44 iters/s
+time="2026-12-09T00:36:14Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:14Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:14Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:14Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m02.0s), 593/600 VUs, 11193 complete and 0 interrupted iterations
+carga   [  77% ] 593/600 VUs  6m02.0s/7m48s  55.78 iters/s
+time="2026-12-09T00:36:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:46612->127.0.0.1:30003: read: connection reset by peer"
+
+running (6m03.0s), 590/600 VUs, 11248 complete and 0 interrupted iterations
+carga   [  78% ] 590/600 VUs  6m03.0s/7m48s  51.16 iters/s
+time="2026-12-09T00:36:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:40276->127.0.0.1:30003: read: connection reset by peer"
+
+running (6m04.0s), 574/600 VUs, 11313 complete and 0 interrupted iterations
+carga   [  78% ] 574/600 VUs  6m04.0s/7m48s  46.47 iters/s
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:17Z" level=warning msg="The test has generated metrics with 200044 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m05.0s), 568/600 VUs, 11363 complete and 0 interrupted iterations
+carga   [  78% ] 568/600 VUs  6m05.0s/7m48s  41.82 iters/s
+time="2026-12-09T00:36:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m06.0s), 556/600 VUs, 11415 complete and 0 interrupted iterations
+carga   [  78% ] 556/600 VUs  6m06.0s/7m48s  37.09 iters/s
+time="2026-12-09T00:36:19Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:19Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:19Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:19Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:19Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:19Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:20Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:40264->127.0.0.1:30003: read: connection reset by peer"
+
+running (6m07.0s), 525/600 VUs, 11480 complete and 0 interrupted iterations
+carga   [  78% ] 525/600 VUs  6m07.0s/7m48s  32.53 iters/s
+time="2026-12-09T00:36:20Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:20Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:40366->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m08.0s), 469/600 VUs, 11567 complete and 0 interrupted iterations
+carga   [  79% ] 469/600 VUs  6m08.0s/7m48s  27.73 iters/s
+time="2026-12-09T00:36:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:40336->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m09.0s), 399/600 VUs, 11662 complete and 0 interrupted iterations
+carga   [  79% ] 399/600 VUs  6m09.0s/7m48s  23.14 iters/s
+time="2026-12-09T00:36:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m10.0s), 334/600 VUs, 11748 complete and 0 interrupted iterations
+carga   [  79% ] 334/600 VUs  6m10.0s/7m48s  18.43 iters/s
+time="2026-12-09T00:36:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:40344->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:40364->127.0.0.1:30003: read: connection reset by peer"
+time="2026-12-09T00:36:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m11.0s), 225/600 VUs, 11873 complete and 0 interrupted iterations
+carga   [  79% ] 225/600 VUs  6m11.0s/7m48s  13.79 iters/s
+time="2026-12-09T00:36:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": read tcp 127.0.0.1:40298->127.0.0.1:30003: read: connection reset by peer"
+
+running (6m12.0s), 080/600 VUs, 12029 complete and 0 interrupted iterations
+carga   [  79% ] 080/600 VUs  6m12.0s/7m48s  09.35 iters/s
+time="2026-12-09T00:36:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": EOF"
+time="2026-12-09T00:36:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m13.0s), 007/600 VUs, 12111 complete and 0 interrupted iterations
+carga   [  80% ] 007/600 VUs  6m13.0s/7m48s  09.00 iters/s
+time="2026-12-09T00:36:26Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m14.0s), 004/600 VUs, 12123 complete and 0 interrupted iterations
+carga   [  80% ] 004/600 VUs  6m14.0s/7m48s  09.00 iters/s
+time="2026-12-09T00:36:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+time="2026-12-09T00:36:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m15.0s), 001/600 VUs, 12135 complete and 0 interrupted iterations
+carga   [  80% ] 001/600 VUs  6m15.0s/7m48s  09.00 iters/s
+time="2026-12-09T00:36:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:30003/documents?size_mb=1\": request timeout"
+
+running (6m16.0s), 001/600 VUs, 12144 complete and 0 interrupted iterations
+carga   [  80% ] 001/600 VUs  6m16.0s/7m48s  09.00 iters/s
+
+running (6m17.0s), 000/600 VUs, 12154 complete and 0 interrupted iterations
+carga   [  81% ] 000/600 VUs  6m17.0s/7m48s  09.00 iters/s
+
+running (6m18.0s), 000/600 VUs, 12163 complete and 0 interrupted iterations
+carga   [  81% ] 000/600 VUs  6m18.0s/7m48s  09.00 iters/s
+
+running (6m19.0s), 000/600 VUs, 12172 complete and 0 interrupted iterations
+carga   [  81% ] 000/600 VUs  6m19.0s/7m48s  09.00 iters/s
+
+running (6m20.0s), 000/600 VUs, 12181 complete and 0 interrupted iterations
+carga   [  81% ] 000/600 VUs  6m20.0s/7m48s  09.00 iters/s
+
+running (6m21.0s), 000/600 VUs, 12190 complete and 0 interrupted iterations
+carga   [  81% ] 000/600 VUs  6m21.0s/7m48s  09.00 iters/s
+
+running (6m22.0s), 000/600 VUs, 12199 complete and 0 interrupted iterations
+carga   [  82% ] 000/600 VUs  6m22.0s/7m48s  09.00 iters/s
+
+running (6m23.0s), 000/600 VUs, 12208 complete and 0 interrupted iterations
+carga   [  82% ] 000/600 VUs  6m23.0s/7m48s  09.00 iters/s
+
+running (6m24.0s), 000/600 VUs, 12217 complete and 0 interrupted iterations
+carga   [  82% ] 000/600 VUs  6m24.0s/7m48s  09.00 iters/s
+
+running (6m25.0s), 000/600 VUs, 12226 complete and 0 interrupted iterations
+carga   [  82% ] 000/600 VUs  6m25.0s/7m48s  09.00 iters/s
+
+running (6m26.0s), 000/600 VUs, 12235 complete and 0 interrupted iterations
+carga   [  82% ] 000/600 VUs  6m26.0s/7m48s  09.00 iters/s
+
+running (6m27.0s), 000/600 VUs, 12244 complete and 0 interrupted iterations
+carga   [  83% ] 000/600 VUs  6m27.0s/7m48s  09.00 iters/s
+
+running (6m28.0s), 000/600 VUs, 12253 complete and 0 interrupted iterations
+carga   [  83% ] 000/600 VUs  6m28.0s/7m48s  09.00 iters/s
+
+running (6m29.0s), 000/600 VUs, 12262 complete and 0 interrupted iterations
+carga   [  83% ] 000/600 VUs  6m29.0s/7m48s  09.00 iters/s
+
+running (6m30.0s), 000/600 VUs, 12271 complete and 0 interrupted iterations
+carga   [  83% ] 000/600 VUs  6m30.0s/7m48s  09.00 iters/s
+
+running (6m31.0s), 000/600 VUs, 12280 complete and 0 interrupted iterations
+carga   [  84% ] 000/600 VUs  6m31.0s/7m48s  09.00 iters/s
+
+running (6m32.0s), 000/600 VUs, 12289 complete and 0 interrupted iterations
+carga   [  84% ] 000/600 VUs  6m32.0s/7m48s  09.00 iters/s
+
+running (6m33.0s), 000/600 VUs, 12298 complete and 0 interrupted iterations
+carga   [  84% ] 000/600 VUs  6m33.0s/7m48s  09.00 iters/s
+
+running (6m34.0s), 000/600 VUs, 12307 complete and 0 interrupted iterations
+carga   [  84% ] 000/600 VUs  6m34.0s/7m48s  09.00 iters/s
+
+running (6m35.0s), 000/600 VUs, 12316 complete and 0 interrupted iterations
+carga   [  84% ] 000/600 VUs  6m35.0s/7m48s  09.00 iters/s
+
+running (6m36.0s), 000/600 VUs, 12325 complete and 0 interrupted iterations
+carga   [  85% ] 000/600 VUs  6m36.0s/7m48s  09.00 iters/s
+
+running (6m37.0s), 000/600 VUs, 12334 complete and 0 interrupted iterations
+carga   [  85% ] 000/600 VUs  6m37.0s/7m48s  09.00 iters/s
+
+running (6m38.0s), 000/600 VUs, 12343 complete and 0 interrupted iterations
+carga   [  85% ] 000/600 VUs  6m38.0s/7m48s  09.00 iters/s
+
+running (6m39.0s), 000/600 VUs, 12352 complete and 0 interrupted iterations
+carga   [  85% ] 000/600 VUs  6m39.0s/7m48s  09.00 iters/s
+
+running (6m40.0s), 000/600 VUs, 12361 complete and 0 interrupted iterations
+carga   [  85% ] 000/600 VUs  6m40.0s/7m48s  09.00 iters/s
+
+running (6m41.0s), 000/600 VUs, 12370 complete and 0 interrupted iterations
+carga   [  86% ] 000/600 VUs  6m41.0s/7m48s  09.00 iters/s
+
+running (6m42.0s), 000/600 VUs, 12379 complete and 0 interrupted iterations
+carga   [  86% ] 000/600 VUs  6m42.0s/7m48s  09.00 iters/s
+
+running (6m43.0s), 000/600 VUs, 12388 complete and 0 interrupted iterations
+carga   [  86% ] 000/600 VUs  6m43.0s/7m48s  09.00 iters/s
+
+running (6m44.0s), 000/600 VUs, 12397 complete and 0 interrupted iterations
+carga   [  86% ] 000/600 VUs  6m44.0s/7m48s  09.00 iters/s
+
+running (6m45.0s), 000/600 VUs, 12406 complete and 0 interrupted iterations
+carga   [  87% ] 000/600 VUs  6m45.0s/7m48s  09.00 iters/s
+
+running (6m46.0s), 000/600 VUs, 12415 complete and 0 interrupted iterations
+carga   [  87% ] 000/600 VUs  6m46.0s/7m48s  09.00 iters/s
+
+running (6m47.0s), 000/600 VUs, 12424 complete and 0 interrupted iterations
+carga   [  87% ] 000/600 VUs  6m47.0s/7m48s  09.00 iters/s
+
+running (6m48.0s), 000/600 VUs, 12433 complete and 0 interrupted iterations
+carga   [  87% ] 000/600 VUs  6m48.0s/7m48s  09.00 iters/s
+
+running (6m49.0s), 000/600 VUs, 12442 complete and 0 interrupted iterations
+carga   [  87% ] 000/600 VUs  6m49.0s/7m48s  09.00 iters/s
+
+running (6m50.0s), 000/600 VUs, 12451 complete and 0 interrupted iterations
+carga   [  88% ] 000/600 VUs  6m50.0s/7m48s  09.00 iters/s
+
+running (6m51.0s), 000/600 VUs, 12460 complete and 0 interrupted iterations
+carga   [  88% ] 000/600 VUs  6m51.0s/7m48s  09.00 iters/s
+
+running (6m52.0s), 000/600 VUs, 12469 complete and 0 interrupted iterations
+carga   [  88% ] 000/600 VUs  6m52.0s/7m48s  09.00 iters/s
+
+running (6m53.0s), 000/600 VUs, 12478 complete and 0 interrupted iterations
+carga   [  88% ] 000/600 VUs  6m53.0s/7m48s  09.00 iters/s
+
+running (6m54.0s), 000/600 VUs, 12487 complete and 0 interrupted iterations
+carga   [  88% ] 000/600 VUs  6m54.0s/7m48s  09.00 iters/s
+
+running (6m55.0s), 000/600 VUs, 12496 complete and 0 interrupted iterations
+carga   [  89% ] 000/600 VUs  6m55.0s/7m48s  09.00 iters/s
+
+running (6m56.0s), 000/600 VUs, 12505 complete and 0 interrupted iterations
+carga   [  89% ] 000/600 VUs  6m56.0s/7m48s  09.00 iters/s
+
+running (6m57.0s), 000/600 VUs, 12514 complete and 0 interrupted iterations
+carga   [  89% ] 000/600 VUs  6m57.0s/7m48s  09.00 iters/s
+
+running (6m58.0s), 000/600 VUs, 12523 complete and 0 interrupted iterations
+carga   [  89% ] 000/600 VUs  6m58.0s/7m48s  09.00 iters/s
+
+running (6m59.0s), 000/600 VUs, 12532 complete and 0 interrupted iterations
+carga   [  90% ] 000/600 VUs  6m59.0s/7m48s  09.00 iters/s
+
+running (7m00.0s), 000/600 VUs, 12541 complete and 0 interrupted iterations
+carga   [  90% ] 000/600 VUs  7m00.0s/7m48s  09.00 iters/s
+
+running (7m01.0s), 000/600 VUs, 12550 complete and 0 interrupted iterations
+carga   [  90% ] 000/600 VUs  7m01.0s/7m48s  09.00 iters/s
+
+running (7m02.0s), 000/600 VUs, 12559 complete and 0 interrupted iterations
+carga   [  90% ] 000/600 VUs  7m02.0s/7m48s  09.00 iters/s
+
+running (7m03.0s), 000/600 VUs, 12568 complete and 0 interrupted iterations
+carga   [  90% ] 000/600 VUs  7m03.0s/7m48s  09.00 iters/s
+
+running (7m04.0s), 000/600 VUs, 12577 complete and 0 interrupted iterations
+carga   [  91% ] 000/600 VUs  7m04.0s/7m48s  09.00 iters/s
+
+running (7m05.0s), 000/600 VUs, 12586 complete and 0 interrupted iterations
+carga   [  91% ] 000/600 VUs  7m05.0s/7m48s  09.00 iters/s
+
+running (7m06.0s), 000/600 VUs, 12595 complete and 0 interrupted iterations
+carga   [  91% ] 000/600 VUs  7m06.0s/7m48s  09.00 iters/s
+
+running (7m07.0s), 000/600 VUs, 12604 complete and 0 interrupted iterations
+carga   [  91% ] 000/600 VUs  7m07.0s/7m48s  09.00 iters/s
+
+running (7m08.0s), 000/600 VUs, 12613 complete and 0 interrupted iterations
+carga   [  91% ] 000/600 VUs  7m08.0s/7m48s  09.00 iters/s
+
+running (7m09.0s), 000/600 VUs, 12622 complete and 0 interrupted iterations
+carga   [  92% ] 000/600 VUs  7m09.0s/7m48s  09.00 iters/s
+
+running (7m10.0s), 000/600 VUs, 12631 complete and 0 interrupted iterations
+carga   [  92% ] 000/600 VUs  7m10.0s/7m48s  09.00 iters/s
+
+running (7m11.0s), 000/600 VUs, 12640 complete and 0 interrupted iterations
+carga   [  92% ] 000/600 VUs  7m11.0s/7m48s  09.00 iters/s
+
+running (7m12.0s), 000/600 VUs, 12649 complete and 0 interrupted iterations
+carga   [  92% ] 000/600 VUs  7m12.0s/7m48s  09.00 iters/s
+
+running (7m13.0s), 000/600 VUs, 12658 complete and 0 interrupted iterations
+carga   [  93% ] 000/600 VUs  7m13.0s/7m48s  09.00 iters/s
+
+running (7m14.0s), 000/600 VUs, 12667 complete and 0 interrupted iterations
+carga   [  93% ] 000/600 VUs  7m14.0s/7m48s  09.00 iters/s
+
+running (7m15.0s), 000/600 VUs, 12676 complete and 0 interrupted iterations
+carga   [  93% ] 000/600 VUs  7m15.0s/7m48s  09.00 iters/s
+
+running (7m16.0s), 000/600 VUs, 12685 complete and 0 interrupted iterations
+carga   [  93% ] 000/600 VUs  7m16.0s/7m48s  09.00 iters/s
+
+running (7m17.0s), 000/600 VUs, 12694 complete and 0 interrupted iterations
+carga   [  93% ] 000/600 VUs  7m17.0s/7m48s  09.00 iters/s
+
+running (7m18.0s), 000/600 VUs, 12703 complete and 0 interrupted iterations
+carga   [  94% ] 000/600 VUs  7m18.0s/7m48s  09.00 iters/s
+
+running (7m19.0s), 000/600 VUs, 12712 complete and 0 interrupted iterations
+carga   [  94% ] 000/600 VUs  7m19.0s/7m48s  09.00 iters/s
+
+running (7m20.0s), 000/600 VUs, 12721 complete and 0 interrupted iterations
+carga   [  94% ] 000/600 VUs  7m20.0s/7m48s  09.00 iters/s
+
+running (7m21.0s), 000/600 VUs, 12730 complete and 0 interrupted iterations
+carga   [  94% ] 000/600 VUs  7m21.0s/7m48s  09.00 iters/s
+
+running (7m22.0s), 000/600 VUs, 12739 complete and 0 interrupted iterations
+carga   [  94% ] 000/600 VUs  7m22.0s/7m48s  09.00 iters/s
+
+running (7m23.0s), 000/600 VUs, 12748 complete and 0 interrupted iterations
+carga   [  95% ] 000/600 VUs  7m23.0s/7m48s  09.00 iters/s
+
+running (7m24.0s), 000/600 VUs, 12757 complete and 0 interrupted iterations
+carga   [  95% ] 000/600 VUs  7m24.0s/7m48s  09.00 iters/s
+
+running (7m25.0s), 000/600 VUs, 12766 complete and 0 interrupted iterations
+carga   [  95% ] 000/600 VUs  7m25.0s/7m48s  09.00 iters/s
+
+running (7m26.0s), 000/600 VUs, 12775 complete and 0 interrupted iterations
+carga   [  95% ] 000/600 VUs  7m26.0s/7m48s  09.00 iters/s
+
+running (7m27.0s), 000/600 VUs, 12784 complete and 0 interrupted iterations
+carga   [  96% ] 000/600 VUs  7m27.0s/7m48s  09.00 iters/s
+
+running (7m28.0s), 000/600 VUs, 12793 complete and 0 interrupted iterations
+carga   [  96% ] 000/600 VUs  7m28.0s/7m48s  09.00 iters/s
+
+running (7m29.0s), 000/600 VUs, 12802 complete and 0 interrupted iterations
+carga   [  96% ] 000/600 VUs  7m29.0s/7m48s  09.00 iters/s
+
+running (7m30.0s), 000/600 VUs, 12811 complete and 0 interrupted iterations
+carga   [  96% ] 000/600 VUs  7m30.0s/7m48s  09.00 iters/s
+
+running (7m31.0s), 000/600 VUs, 12820 complete and 0 interrupted iterations
+carga   [  96% ] 000/600 VUs  7m31.0s/7m48s  09.00 iters/s
+
+running (7m32.0s), 000/600 VUs, 12829 complete and 0 interrupted iterations
+carga   [  97% ] 000/600 VUs  7m32.0s/7m48s  09.00 iters/s
+
+running (7m33.0s), 000/600 VUs, 12838 complete and 0 interrupted iterations
+carga   [  97% ] 000/600 VUs  7m33.0s/7m48s  09.00 iters/s
+
+running (7m34.0s), 000/600 VUs, 12847 complete and 0 interrupted iterations
+carga   [  97% ] 000/600 VUs  7m34.0s/7m48s  09.00 iters/s
+
+running (7m35.0s), 000/600 VUs, 12856 complete and 0 interrupted iterations
+carga   [  97% ] 000/600 VUs  7m35.0s/7m48s  09.00 iters/s
+
+running (7m36.0s), 000/600 VUs, 12865 complete and 0 interrupted iterations
+carga   [  97% ] 000/600 VUs  7m36.0s/7m48s  09.00 iters/s
+
+running (7m37.0s), 000/600 VUs, 12874 complete and 0 interrupted iterations
+carga   [  98% ] 000/600 VUs  7m37.0s/7m48s  09.00 iters/s
+
+running (7m38.0s), 000/600 VUs, 12883 complete and 0 interrupted iterations
+carga   [  98% ] 000/600 VUs  7m38.0s/7m48s  09.00 iters/s
+
+running (7m39.0s), 000/600 VUs, 12892 complete and 0 interrupted iterations
+carga   [  98% ] 000/600 VUs  7m39.0s/7m48s  09.00 iters/s
+
+running (7m40.0s), 000/600 VUs, 12901 complete and 0 interrupted iterations
+carga   [  98% ] 000/600 VUs  7m40.0s/7m48s  09.00 iters/s
+
+running (7m41.0s), 000/600 VUs, 12910 complete and 0 interrupted iterations
+carga   [  98% ] 000/600 VUs  7m41.0s/7m48s  09.00 iters/s
+
+running (7m42.0s), 000/600 VUs, 12919 complete and 0 interrupted iterations
+carga   [  99% ] 000/600 VUs  7m42.0s/7m48s  09.00 iters/s
+
+running (7m43.0s), 000/600 VUs, 12928 complete and 0 interrupted iterations
+carga   [  99% ] 000/600 VUs  7m43.0s/7m48s  09.00 iters/s
+
+running (7m44.0s), 000/600 VUs, 12937 complete and 0 interrupted iterations
+carga   [  99% ] 000/600 VUs  7m44.0s/7m48s  09.00 iters/s
+
+running (7m45.0s), 000/600 VUs, 12946 complete and 0 interrupted iterations
+carga   [  99% ] 000/600 VUs  7m45.0s/7m48s  09.00 iters/s
+
+running (7m46.0s), 000/600 VUs, 12955 complete and 0 interrupted iterations
+carga   [ 100% ] 000/600 VUs  7m46.0s/7m48s  09.00 iters/s
+
+running (7m47.0s), 000/600 VUs, 12964 complete and 0 interrupted iterations
+carga   [ 100% ] 000/600 VUs  7m47.0s/7m48s  09.00 iters/s
+
+running (7m48.0s), 000/600 VUs, 12973 complete and 0 interrupted iterations
+carga   [ 100% ] 000/600 VUs  7m48.0s/7m48s  09.00 iters/s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 38272  81.776231/s
+    checks_succeeded...: 99.15% 37947 out of 38272
+    checks_failed......: 0.84%  325 out of 38272
+
+    ✗ write 2xx
+      ↳  97% — ✓ 12649 / ✗ 325
+    ✓ read 2xx
+    ✓ delete 2xx
+
+    HTTP
+    http_req_duration..............: avg=1.55s min=111.66µs med=773.82ms p(90)=4.29s  p(95)=4.48s  p(99)=4.69s  max=10s   
+      { expected_response:true }...: avg=1.49s min=1.14ms   med=734.52ms p(90)=4.26s  p(95)=4.46s  p(99)=4.62s  max=7.24s 
+    http_req_failed................: 0.84%  325 out of 38272
+    http_reqs......................: 38272  81.776231/s
+
+    EXECUTION
+    dropped_iterations.............: 1019   2.177309/s
+    iteration_duration.............: avg=4.58s min=1.05ms   med=3.09s    p(90)=10.83s p(95)=11.07s p(99)=11.24s max=11.49s
+    iterations.....................: 12974  27.721698/s
+    vus............................: 0      min=0            max=600
+    vus_max........................: 600    min=50           max=600
+
+    NETWORK
+    data_received..................: 7.8 MB 17 kB/s
+    data_sent......................: 4.3 MB 9.2 kB/s
+
+
+
+
+running (7m48.0s), 000/600 VUs, 12974 complete and 0 interrupted iterations
+carga ✓ [ 100% ] 000/600 VUs  7m48s  09.00 iters/s
+>>> [5/5] Encerrando a coleta e salvando eventos
+verticalpodautoscaler.autoscaling.k8s.io "io-service-v1" deleted from poi namespace
+>>> Concluido: /home/ubuntu/poi-atividade5.1/resultados/io/v1
+total 3072
+drwxrwxr-x 2 ubuntu ubuntu    4096 Dec  9 00:38 .
+drwxrwxr-x 8 ubuntu ubuntu    4096 Dec  9 00:28 ..
+-rw-rw-r-- 1 ubuntu ubuntu    1380 Dec  9 00:38 autoscaler.txt
+-rw-rw-r-- 1 ubuntu ubuntu    6003 Dec  9 00:38 cluster.csv
+-rw-rw-r-- 1 ubuntu ubuntu   17761 Dec  9 00:38 eventos.txt
+-rw-r--r-- 1 ubuntu ubuntu    4386 Dec  9 00:38 k6-resumo.json
+-rw-r--r-- 1 ubuntu ubuntu 3085613 Dec  9 00:38 k6.csv.gz
+-rw-rw-r-- 1 ubuntu ubuntu     189 Dec  9 00:38 meta.json

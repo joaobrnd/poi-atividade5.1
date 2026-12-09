@@ -1,0 +1,154 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                      MESSAGE
+52m         Warning   Unhealthy                      pod/io-service-0                            Readiness probe failed: Get "http://10.244.0.26:8003/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+43m         Normal    ScalingReplicaSet              deployment/memory-service                   Scaled down replica set memory-service-5856bfb88b from 1 to 0
+43m         Normal    Killing                        pod/memory-service-5856bfb88b-btkrq         Stopping container memory-service
+43m         Normal    SuccessfulDelete               replicaset/memory-service-5856bfb88b        Deleted pod: memory-service-5856bfb88b-btkrq
+43m         Normal    Scheduled                      pod/memory-service-777ffbfb4-hkbs5          Successfully assigned poi/memory-service-777ffbfb4-hkbs5 to minikube
+43m         Normal    ScalingReplicaSet              deployment/memory-service                   Scaled up replica set memory-service-777ffbfb4 from 0 to 1
+43m         Normal    SuccessfulCreate               replicaset/memory-service-777ffbfb4         Created pod: memory-service-777ffbfb4-hkbs5
+43m         Normal    Created                        pod/memory-service-777ffbfb4-hkbs5          Container created
+43m         Normal    Pulled                         pod/memory-service-777ffbfb4-hkbs5          Container image "stefaneguedes/poi-memory-service:1.0.0" already present on machine and can be accessed by the pod
+43m         Normal    Started                        pod/memory-service-777ffbfb4-hkbs5          Container started
+41m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/memory-service-h2   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+40m         Warning   Unhealthy                      pod/memory-service-777ffbfb4-hkbs5          Readiness probe failed: Get "http://10.244.0.27:8002/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+39m         Normal    SuccessfulCreate               replicaset/cpu-service-5cb849fbd8           Created pod: cpu-service-5cb849fbd8-4d2n9
+39m         Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled up replica set cpu-service-5cb849fbd8 from 0 to 1
+39m         Normal    Scheduled                      pod/cpu-service-5cb849fbd8-4d2n9            Successfully assigned poi/cpu-service-5cb849fbd8-4d2n9 to minikube
+39m         Normal    Created                        pod/cpu-service-5cb849fbd8-4d2n9            Container created
+39m         Normal    Started                        pod/cpu-service-5cb849fbd8-4d2n9            Container started
+39m         Normal    Pulled                         pod/cpu-service-5cb849fbd8-4d2n9            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+39m         Normal    SuccessfulCreate               replicaset/cpu-service-5cb849fbd8           Created pod: cpu-service-5cb849fbd8-bjkm2
+39m         Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled down replica set cpu-service-9d6677fcc from 2 to 1
+39m         Normal    Killing                        pod/cpu-service-9d6677fcc-99ddl             Stopping container cpu-service
+39m         Warning   Unhealthy                      pod/cpu-service-9d6677fcc-99ddl             Readiness probe failed: Get "http://10.244.0.23:8001/health": dial tcp 10.244.0.23:8001: connect: connection refused
+39m         Normal    SuccessfulDelete               replicaset/cpu-service-9d6677fcc            Deleted pod: cpu-service-9d6677fcc-99ddl
+39m         Normal    Scheduled                      pod/cpu-service-5cb849fbd8-bjkm2            Successfully assigned poi/cpu-service-5cb849fbd8-bjkm2 to minikube
+39m         Normal    Started                        pod/cpu-service-5cb849fbd8-bjkm2            Container started
+39m         Normal    Pulled                         pod/cpu-service-5cb849fbd8-bjkm2            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+39m         Normal    Created                        pod/cpu-service-5cb849fbd8-bjkm2            Container created
+38m         Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled down replica set cpu-service-9d6677fcc from 1 to 0
+38m         Normal    SuccessfulDelete               replicaset/cpu-service-9d6677fcc            Deleted pod: cpu-service-9d6677fcc-qz4bn
+38m         Normal    Killing                        pod/cpu-service-9d6677fcc-qz4bn             Stopping container cpu-service
+37m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/cpu-service-h2      failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+37m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/cpu-service-h2      invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+36m         Normal    SuccessfulRescale              horizontalpodautoscaler/cpu-service-h2      New size: 1; reason: All metrics below target
+36m         Normal    SuccessfulDelete               replicaset/cpu-service-5cb849fbd8           Deleted pod: cpu-service-5cb849fbd8-4d2n9
+36m         Normal    Killing                        pod/cpu-service-5cb849fbd8-4d2n9            Stopping container cpu-service
+36m         Normal    SuccessfulRescale              horizontalpodautoscaler/cpu-service-h2      New size: 2; reason: cpu resource utilization (percentage of request) above target
+36m         Normal    Pulled                         pod/cpu-service-5cb849fbd8-jh6jr            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+36m         Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled up replica set cpu-service-5cb849fbd8 from 1 to 2
+36m         Normal    Created                        pod/cpu-service-5cb849fbd8-jh6jr            Container created
+36m         Normal    SuccessfulCreate               replicaset/cpu-service-5cb849fbd8           Created pod: cpu-service-5cb849fbd8-jh6jr
+36m         Normal    Scheduled                      pod/cpu-service-5cb849fbd8-jh6jr            Successfully assigned poi/cpu-service-5cb849fbd8-jh6jr to minikube
+36m         Normal    Started                        pod/cpu-service-5cb849fbd8-jh6jr            Container started
+35m         Normal    Scheduled                      pod/cpu-service-5cb849fbd8-fzkr5            Successfully assigned poi/cpu-service-5cb849fbd8-fzkr5 to minikube
+35m         Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled up replica set cpu-service-5cb849fbd8 from 2 to 3
+35m         Normal    SuccessfulRescale              horizontalpodautoscaler/cpu-service-h2      New size: 3; reason: cpu resource utilization (percentage of request) above target
+35m         Normal    Pulled                         pod/cpu-service-5cb849fbd8-fzkr5            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+35m         Normal    SuccessfulCreate               replicaset/cpu-service-5cb849fbd8           Created pod: cpu-service-5cb849fbd8-fzkr5
+35m         Normal    Created                        pod/cpu-service-5cb849fbd8-fzkr5            Container created
+35m         Normal    Started                        pod/cpu-service-5cb849fbd8-fzkr5            Container started
+34m         Normal    Scheduled                      pod/cpu-service-5cb849fbd8-bbjlm            Successfully assigned poi/cpu-service-5cb849fbd8-bbjlm to minikube
+34m         Normal    SuccessfulCreate               replicaset/cpu-service-5cb849fbd8           Created pod: cpu-service-5cb849fbd8-k7pf8
+34m         Normal    Scheduled                      pod/cpu-service-5cb849fbd8-pc9bp            Successfully assigned poi/cpu-service-5cb849fbd8-pc9bp to minikube
+34m         Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled up replica set cpu-service-5cb849fbd8 from 3 to 6
+34m         Normal    Scheduled                      pod/cpu-service-5cb849fbd8-k7pf8            Successfully assigned poi/cpu-service-5cb849fbd8-k7pf8 to minikube
+34m         Normal    SuccessfulRescale              horizontalpodautoscaler/cpu-service-h2      New size: 6; reason: cpu resource utilization (percentage of request) above target
+34m         Normal    SuccessfulCreate               replicaset/cpu-service-5cb849fbd8           Created pod: cpu-service-5cb849fbd8-bbjlm
+34m         Normal    SuccessfulCreate               replicaset/cpu-service-5cb849fbd8           Created pod: cpu-service-5cb849fbd8-pc9bp
+34m         Normal    Created                        pod/cpu-service-5cb849fbd8-pc9bp            Container created
+34m         Normal    Created                        pod/cpu-service-5cb849fbd8-k7pf8            Container created
+34m         Normal    Pulled                         pod/cpu-service-5cb849fbd8-bbjlm            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+34m         Normal    Started                        pod/cpu-service-5cb849fbd8-pc9bp            Container started
+34m         Normal    Pulled                         pod/cpu-service-5cb849fbd8-pc9bp            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+34m         Normal    Created                        pod/cpu-service-5cb849fbd8-bbjlm            Container created
+34m         Normal    Started                        pod/cpu-service-5cb849fbd8-k7pf8            Container started
+34m         Normal    Pulled                         pod/cpu-service-5cb849fbd8-k7pf8            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+34m         Normal    Started                        pod/cpu-service-5cb849fbd8-bbjlm            Container started
+29m         Normal    ScalingReplicaSet              deployment/memory-service                   Scaled down replica set memory-service-777ffbfb4 from 1 to 0
+29m         Normal    Killing                        pod/memory-service-777ffbfb4-hkbs5          Stopping container memory-service
+29m         Normal    SuccessfulDelete               replicaset/memory-service-777ffbfb4         Deleted pod: memory-service-777ffbfb4-hkbs5
+29m         Normal    ScalingReplicaSet              deployment/memory-service                   Scaled up replica set memory-service-84447f95d from 0 to 1
+29m         Normal    Scheduled                      pod/memory-service-84447f95d-qmggn          Successfully assigned poi/memory-service-84447f95d-qmggn to minikube
+29m         Normal    Pulled                         pod/memory-service-84447f95d-qmggn          Container image "stefaneguedes/poi-memory-service:1.0.0" already present on machine and can be accessed by the pod
+29m         Normal    SuccessfulCreate               replicaset/memory-service-84447f95d         Created pod: memory-service-84447f95d-qmggn
+29m         Normal    Created                        pod/memory-service-84447f95d-qmggn          Container created
+29m         Normal    Started                        pod/memory-service-84447f95d-qmggn          Container started
+27m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/memory-service-h2   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+26m         Normal    SuccessfulCreate               replicaset/memory-service-84447f95d         Created pod: memory-service-84447f95d-dxwqs
+26m         Normal    SuccessfulRescale              horizontalpodautoscaler/memory-service-h2   New size: 2; reason: cpu resource utilization (percentage of request) above target
+26m         Normal    ScalingReplicaSet              deployment/memory-service                   Scaled up replica set memory-service-84447f95d from 1 to 2
+26m         Normal    Scheduled                      pod/memory-service-84447f95d-dxwqs          Successfully assigned poi/memory-service-84447f95d-dxwqs to minikube
+26m         Normal    Started                        pod/memory-service-84447f95d-dxwqs          Container started
+26m         Normal    Created                        pod/memory-service-84447f95d-dxwqs          Container created
+26m         Normal    Pulled                         pod/memory-service-84447f95d-dxwqs          Container image "stefaneguedes/poi-memory-service:1.0.0" already present on machine and can be accessed by the pod
+24m         Normal    Scheduled                      pod/memory-service-84447f95d-rrvnf          Successfully assigned poi/memory-service-84447f95d-rrvnf to minikube
+24m         Normal    ScalingReplicaSet              deployment/memory-service                   Scaled up replica set memory-service-84447f95d from 2 to 3
+24m         Normal    SuccessfulCreate               replicaset/memory-service-84447f95d         Created pod: memory-service-84447f95d-rrvnf
+24m         Normal    SuccessfulRescale              horizontalpodautoscaler/memory-service-h2   New size: 3; reason: cpu resource utilization (percentage of request) above target
+24m         Normal    Started                        pod/memory-service-84447f95d-rrvnf          Container started
+24m         Normal    Created                        pod/memory-service-84447f95d-rrvnf          Container created
+24m         Normal    Pulled                         pod/memory-service-84447f95d-rrvnf          Container image "stefaneguedes/poi-memory-service:1.0.0" already present on machine and can be accessed by the pod
+19m         Normal    Killing                        pod/io-service-0                            Stopping container io-service
+19m         Normal    SuccessfulDelete               statefulset/io-service                      Delete Pod io-service-0 in StatefulSet io-service successful
+19m         Normal    SuccessfulCreate               statefulset/io-service                      Create Pod io-service-0 in StatefulSet io-service successful
+19m         Normal    Scheduled                      pod/io-service-0                            Successfully assigned poi/io-service-0 to minikube
+19m         Normal    Pulled                         pod/io-service-0                            Container image "stefaneguedes/poi-io-service:1.0.0" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/io-service-0                            Container created
+19m         Normal    Started                        pod/io-service-0                            Container started
+17m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/io-service-h2       failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+16m         Normal    SuccessfulCreate               statefulset/io-service                      Create Claim dados-io-service-1 Pod io-service-1 in StatefulSet io-service success
+16m         Warning   FailedScheduling               pod/io-service-1                            0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+16m         Normal    Pulled                         pod/io-service-1                            Container image "stefaneguedes/poi-io-service:1.0.0" already present on machine and can be accessed by the pod
+16m         Normal    Created                        pod/io-service-1                            Container created
+16m         Normal    SuccessfulCreate               statefulset/io-service                      Create Pod io-service-1 in StatefulSet io-service successful
+16m         Normal    SuccessfulRescale              horizontalpodautoscaler/io-service-h2       New size: 2; reason: cpu resource utilization (percentage of request) above target
+16m         Normal    Scheduled                      pod/io-service-1                            Successfully assigned poi/io-service-1 to minikube
+16m         Normal    ExternalProvisioning           persistentvolumeclaim/dados-io-service-1    Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+16m         Normal    Provisioning                   persistentvolumeclaim/dados-io-service-1    External provisioner is provisioning volume for claim "poi/dados-io-service-1"
+16m         Normal    ProvisioningSucceeded          persistentvolumeclaim/dados-io-service-1    Successfully provisioned volume pvc-9d69f043-0581-4b7a-9158-283c4f243c5a
+16m         Normal    Started                        pod/io-service-1                            Container started
+15m         Warning   FailedScheduling               pod/io-service-2                            0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+15m         Normal    SuccessfulRescale              horizontalpodautoscaler/io-service-h2       New size: 3; reason: cpu resource utilization (percentage of request) above target
+15m         Normal    ProvisioningSucceeded          persistentvolumeclaim/dados-io-service-2    Successfully provisioned volume pvc-9bba1250-be33-4497-bafc-5c1cdceb1f06
+15m         Normal    Provisioning                   persistentvolumeclaim/dados-io-service-2    External provisioner is provisioning volume for claim "poi/dados-io-service-2"
+15m         Normal    ExternalProvisioning           persistentvolumeclaim/dados-io-service-2    Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+15m         Normal    SuccessfulCreate               statefulset/io-service                      Create Pod io-service-2 in StatefulSet io-service successful
+15m         Normal    SuccessfulCreate               statefulset/io-service                      Create Claim dados-io-service-2 Pod io-service-2 in StatefulSet io-service success
+10m         Warning   FailedScheduling               pod/io-service-2                            0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+9m53s       Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled down replica set cpu-service-5cb849fbd8 from 6 to 2
+9m53s       Normal    SuccessfulDelete               replicaset/cpu-service-5cb849fbd8           Deleted pod: cpu-service-5cb849fbd8-k7pf8
+9m53s       Normal    Killing                        pod/cpu-service-5cb849fbd8-bbjlm            Stopping container cpu-service
+9m53s       Normal    SuccessfulCreate               replicaset/cpu-service-54d4c68575           Created pod: cpu-service-54d4c68575-mj6kl
+9m53s       Normal    Killing                        pod/cpu-service-5cb849fbd8-k7pf8            Stopping container cpu-service
+9m53s       Normal    Killing                        pod/cpu-service-5cb849fbd8-fzkr5            Stopping container cpu-service
+9m53s       Normal    Killing                        pod/cpu-service-5cb849fbd8-pc9bp            Stopping container cpu-service
+9m53s       Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled up replica set cpu-service-54d4c68575 from 0 to 1
+9m53s       Normal    SuccessfulDelete               replicaset/cpu-service-5cb849fbd8           Deleted pod: cpu-service-5cb849fbd8-bbjlm
+9m53s       Normal    SuccessfulDelete               replicaset/cpu-service-5cb849fbd8           Deleted pod: cpu-service-5cb849fbd8-pc9bp
+9m53s       Normal    SuccessfulDelete               replicaset/cpu-service-5cb849fbd8           Deleted pod: cpu-service-5cb849fbd8-fzkr5
+9m52s       Normal    Scheduled                      pod/cpu-service-54d4c68575-mj6kl            Successfully assigned poi/cpu-service-54d4c68575-mj6kl to minikube
+9m52s       Warning   FailedScheduling               pod/cpu-service-54d4c68575-mj6kl            0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+9m52s       Normal    Scheduled                      pod/io-service-2                            Successfully assigned poi/io-service-2 to minikube
+9m51s       Normal    Started                        pod/cpu-service-54d4c68575-mj6kl            Container started
+9m51s       Normal    Created                        pod/cpu-service-54d4c68575-mj6kl            Container created
+9m51s       Normal    Pulled                         pod/cpu-service-54d4c68575-mj6kl            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+9m51s       Normal    Pulled                         pod/io-service-2                            Container image "stefaneguedes/poi-io-service:1.0.0" already present on machine and can be accessed by the pod
+9m51s       Normal    Created                        pod/io-service-2                            Container created
+9m51s       Normal    Started                        pod/io-service-2                            Container started
+9m41s       Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled down replica set cpu-service-5cb849fbd8 from 2 to 1
+9m41s       Normal    Scheduled                      pod/cpu-service-54d4c68575-xr2jq            Successfully assigned poi/cpu-service-54d4c68575-xr2jq to minikube
+9m41s       Normal    Killing                        pod/cpu-service-5cb849fbd8-jh6jr            Stopping container cpu-service
+9m41s       Normal    SuccessfulCreate               replicaset/cpu-service-54d4c68575           Created pod: cpu-service-54d4c68575-xr2jq
+9m41s       Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled up replica set cpu-service-54d4c68575 from 1 to 2
+9m41s       Normal    SuccessfulDelete               replicaset/cpu-service-5cb849fbd8           Deleted pod: cpu-service-5cb849fbd8-jh6jr
+9m40s       Warning   Unhealthy                      pod/cpu-service-5cb849fbd8-jh6jr            Readiness probe failed: Get "http://10.244.0.30:8001/health": dial tcp 10.244.0.30:8001: connect: connection refused
+9m40s       Normal    Started                        pod/cpu-service-54d4c68575-xr2jq            Container started
+9m40s       Normal    Created                        pod/cpu-service-54d4c68575-xr2jq            Container created
+9m40s       Normal    Pulled                         pod/cpu-service-54d4c68575-xr2jq            Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+9m30s       Normal    SuccessfulDelete               replicaset/cpu-service-5cb849fbd8           Deleted pod: cpu-service-5cb849fbd8-bjkm2
+9m30s       Normal    Killing                        pod/cpu-service-5cb849fbd8-bjkm2            Stopping container cpu-service
+9m30s       Normal    ScalingReplicaSet              deployment/cpu-service                      Scaled down replica set cpu-service-5cb849fbd8 from 1 to 0
+117s        Warning   Unhealthy                      pod/cpu-service-54d4c68575-xr2jq            Readiness probe failed: Get "http://10.244.0.42:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+115s        Warning   Unhealthy                      pod/cpu-service-54d4c68575-mj6kl            Readiness probe failed: Get "http://10.244.0.41:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+115s        Warning   Unhealthy                      pod/cpu-service-54d4c68575-xr2jq            Liveness probe failed: Get "http://10.244.0.42:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

@@ -1,0 +1,3 @@
+{"app": "memory", "politica": "base", "perfil": "niveis", "escala": 0.4,
+ "rps_baixo": "0.6", "rps_medio": "1.8", "rps_alto": "4",
+ "inicio": 1796772122, "fim": 1796772591, "intervalo_coleta": 10}

@@ -1,0 +1,3 @@
+{"app": "cpu", "politica": "base", "perfil": "calibracao", "escala": 1,
+ "rps_baixo": 5, "rps_medio": 15, "rps_alto": 40,
+ "inicio": 1796765151, "fim": 1796765762, "intervalo_coleta": 10}

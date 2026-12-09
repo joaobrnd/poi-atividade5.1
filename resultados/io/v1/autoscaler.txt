@@ -1,0 +1,55 @@
+Name:         io-service-v1
+Namespace:    poi
+Labels:       app=io-service
+              politica=v1
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-09T00:29:42Z
+  Generation:          1
+  Resource Version:    1026985
+  UID:                 7953e27f-943c-4ea5-8355-2101fdb199da
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:  io-service
+      Controlled Resources:
+        cpu
+        memory
+      Controlled Values:  RequestsAndLimits
+      Max Allowed:
+        Cpu:     1500m
+        Memory:  1Gi
+      Min Allowed:
+        Cpu:     100m
+        Memory:  128Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         StatefulSet
+    Name:         io-service
+  Update Policy:
+    Min Replicas:  1
+    Update Mode:   Recreate
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-09T00:30:35Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  io-service
+      Lower Bound:
+        Cpu:     100m
+        Memory:  250Mi
+      Target:
+        Cpu:     511m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     511m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     1500m
+        Memory:  1Gi
+Events:          <none>

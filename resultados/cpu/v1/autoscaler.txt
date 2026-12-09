@@ -1,0 +1,55 @@
+Name:         cpu-service-v1
+Namespace:    poi
+Labels:       app=cpu-service
+              politica=v1
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-09T00:10:13Z
+  Generation:          1
+  Resource Version:    1025627
+  UID:                 3416429a-ffbd-4c64-becb-383764d6dcf7
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:  cpu-service
+      Controlled Resources:
+        cpu
+        memory
+      Controlled Values:  RequestsAndLimits
+      Max Allowed:
+        Cpu:     1500m
+        Memory:  1Gi
+      Min Allowed:
+        Cpu:     100m
+        Memory:  128Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         cpu-service
+  Update Policy:
+    Min Replicas:  1
+    Update Mode:   Recreate
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-09T00:10:35Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  cpu-service
+      Lower Bound:
+        Cpu:     100m
+        Memory:  250Mi
+      Target:
+        Cpu:     410m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     410m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     1500m
+        Memory:  638571929
+Events:          <none>

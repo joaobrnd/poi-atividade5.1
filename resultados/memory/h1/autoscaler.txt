@@ -1,0 +1,30 @@
+Name:                                                     memory-service-h1
+Namespace:                                                poi
+Labels:                                                   app=memory-service
+                                                          politica=h1
+Annotations:                                              <none>
+CreationTimestamp:                                        Tue, 08 Dec 2026 23:50:32 +0000
+Reference:                                                Deployment/memory-service
+Metrics:                                                  ( current / target )
+  resource memory on pods  (as a percentage of request):  60% (317116Ki) / 75%
+Min replicas:                                             1
+Max replicas:                                             3
+Behavior:
+  Scale Up:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+  Scale Down:
+    Stabilization Window: 300 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    1 current / 1 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:           <none>

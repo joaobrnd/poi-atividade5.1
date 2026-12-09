@@ -1,0 +1,2022 @@
+>>> [1/5] Restaurando o estado base de memory-service (sem HPA/VPA, recursos originais)
+No resources found
+deployment.apps/memory-service configured
+deployment.apps/memory-service restarted
+Waiting for deployment "memory-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "memory-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "memory-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "memory-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "memory-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "memory-service" rollout to finish: 0 of 1 updated replicas are available...
+deployment "memory-service" successfully rolled out
+    aguardando 60 s para o metrics-server ter amostras dos pods novos
+>>> [2/5] Aplicando a politica v2: memory-v2-inplace.yaml
+verticalpodautoscaler.autoscaling.k8s.io/memory-service-v2 created
+NAME                                                         MODE                CPU   MEM   PROVIDED   AGE
+verticalpodautoscaler.autoscaling.k8s.io/memory-service-v2   InPlaceOrRecreate                          20s
+>>> [3/5] Iniciando a coleta de metricas do cluster (a cada 10s)
+>>> [4/5] Teste de carga k6 (perfil=niveis, rps=0.6/1.8/4, escala=0.4)
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/carga.js
+        output: csv (/out/k6.csv.gz)
+
+     scenarios: (100.00%) 1 scenario, 600 max VUs, 8m3s max duration (incl. graceful stop):
+              * carga: Up to 4.00 iterations/s for 7m48s over 8 stages (maxVUs: 50-600, gracefulStop: 15s)
+
+
+running (0m01.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   0% ] 000/050 VUs  0m01.0s/7m48s  0.16 iters/s
+
+running (0m02.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   0% ] 000/050 VUs  0m02.0s/7m48s  0.16 iters/s
+
+running (0m03.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m03.0s/7m48s  0.16 iters/s
+
+running (0m04.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m04.0s/7m48s  0.16 iters/s
+
+running (0m05.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m05.0s/7m48s  0.16 iters/s
+
+running (0m06.0s), 000/050 VUs, 0 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m06.0s/7m48s  0.16 iters/s
+
+running (0m07.0s), 000/050 VUs, 1 complete and 0 interrupted iterations
+carga   [   1% ] 000/050 VUs  0m07.0s/7m48s  0.27 iters/s
+
+running (0m08.0s), 000/050 VUs, 1 complete and 0 interrupted iterations
+carga   [   2% ] 000/050 VUs  0m08.0s/7m48s  0.27 iters/s
+
+running (0m09.0s), 000/050 VUs, 1 complete and 0 interrupted iterations
+carga   [   2% ] 000/050 VUs  0m09.0s/7m48s  0.27 iters/s
+
+running (0m10.0s), 001/050 VUs, 1 complete and 0 interrupted iterations
+carga   [   2% ] 001/050 VUs  0m10.0s/7m48s  0.34 iters/s
+
+running (0m11.0s), 000/050 VUs, 2 complete and 0 interrupted iterations
+carga   [   2% ] 000/050 VUs  0m11.0s/7m48s  0.34 iters/s
+
+running (0m12.0s), 000/050 VUs, 2 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m12.0s/7m48s  0.34 iters/s
+
+running (0m13.0s), 001/050 VUs, 2 complete and 0 interrupted iterations
+carga   [   3% ] 001/050 VUs  0m13.0s/7m48s  0.39 iters/s
+
+running (0m14.0s), 000/050 VUs, 3 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m14.0s/7m48s  0.39 iters/s
+
+running (0m15.0s), 000/050 VUs, 3 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m15.0s/7m48s  0.39 iters/s
+
+running (0m16.0s), 000/050 VUs, 4 complete and 0 interrupted iterations
+carga   [   3% ] 000/050 VUs  0m16.0s/7m48s  0.44 iters/s
+
+running (0m17.0s), 000/050 VUs, 4 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m17.0s/7m48s  0.44 iters/s
+
+running (0m18.0s), 000/050 VUs, 5 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m18.0s/7m48s  0.49 iters/s
+
+running (0m19.0s), 000/050 VUs, 5 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m19.0s/7m48s  0.49 iters/s
+
+running (0m20.0s), 001/050 VUs, 5 complete and 0 interrupted iterations
+carga   [   4% ] 001/050 VUs  0m20.0s/7m48s  0.53 iters/s
+
+running (0m21.0s), 000/050 VUs, 6 complete and 0 interrupted iterations
+carga   [   4% ] 000/050 VUs  0m21.0s/7m48s  0.53 iters/s
+
+running (0m22.0s), 000/050 VUs, 7 complete and 0 interrupted iterations
+carga   [   5% ] 000/050 VUs  0m22.0s/7m48s  0.57 iters/s
+
+running (0m23.0s), 000/050 VUs, 7 complete and 0 interrupted iterations
+carga   [   5% ] 000/050 VUs  0m23.0s/7m48s  0.57 iters/s
+
+running (0m24.0s), 000/050 VUs, 8 complete and 0 interrupted iterations
+carga   [   5% ] 000/050 VUs  0m24.0s/7m48s  0.60 iters/s
+
+running (0m25.0s), 000/050 VUs, 8 complete and 0 interrupted iterations
+carga   [   5% ] 000/050 VUs  0m25.0s/7m48s  0.60 iters/s
+
+running (0m26.0s), 000/050 VUs, 9 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m26.0s/7m48s  0.60 iters/s
+
+running (0m27.0s), 000/050 VUs, 10 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m27.0s/7m48s  0.60 iters/s
+
+running (0m28.0s), 000/050 VUs, 10 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m28.0s/7m48s  0.60 iters/s
+
+running (0m29.0s), 000/050 VUs, 11 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m29.0s/7m48s  0.60 iters/s
+
+running (0m30.0s), 000/050 VUs, 11 complete and 0 interrupted iterations
+carga   [   6% ] 000/050 VUs  0m30.0s/7m48s  0.60 iters/s
+
+running (0m31.0s), 000/050 VUs, 12 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m31.0s/7m48s  0.60 iters/s
+
+running (0m32.0s), 000/050 VUs, 13 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m32.0s/7m48s  0.60 iters/s
+
+running (0m33.0s), 000/050 VUs, 13 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m33.0s/7m48s  0.60 iters/s
+
+running (0m34.0s), 000/050 VUs, 14 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m34.0s/7m48s  0.60 iters/s
+
+running (0m35.0s), 000/050 VUs, 14 complete and 0 interrupted iterations
+carga   [   7% ] 000/050 VUs  0m35.0s/7m48s  0.60 iters/s
+
+running (0m36.0s), 000/050 VUs, 15 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m36.0s/7m48s  0.60 iters/s
+
+running (0m37.0s), 000/050 VUs, 16 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m37.0s/7m48s  0.60 iters/s
+
+running (0m38.0s), 000/050 VUs, 16 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m38.0s/7m48s  0.60 iters/s
+
+running (0m39.0s), 000/050 VUs, 17 complete and 0 interrupted iterations
+carga   [   8% ] 000/050 VUs  0m39.0s/7m48s  0.60 iters/s
+
+running (0m40.0s), 000/050 VUs, 17 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m40.0s/7m48s  0.60 iters/s
+
+running (0m41.0s), 000/050 VUs, 18 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m41.0s/7m48s  0.60 iters/s
+
+running (0m42.0s), 000/050 VUs, 19 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m42.0s/7m48s  0.60 iters/s
+
+running (0m43.0s), 000/050 VUs, 19 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m43.0s/7m48s  0.60 iters/s
+
+running (0m44.0s), 000/050 VUs, 20 complete and 0 interrupted iterations
+carga   [   9% ] 000/050 VUs  0m44.0s/7m48s  0.60 iters/s
+
+running (0m45.0s), 000/050 VUs, 20 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m45.0s/7m48s  0.60 iters/s
+
+running (0m46.0s), 000/050 VUs, 21 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m46.0s/7m48s  0.60 iters/s
+
+running (0m47.0s), 000/050 VUs, 22 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m47.0s/7m48s  0.60 iters/s
+
+running (0m48.0s), 000/050 VUs, 22 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m48.0s/7m48s  0.60 iters/s
+
+running (0m49.0s), 000/050 VUs, 23 complete and 0 interrupted iterations
+carga   [  10% ] 000/050 VUs  0m49.0s/7m48s  0.60 iters/s
+
+running (0m50.0s), 000/050 VUs, 23 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m50.0s/7m48s  0.60 iters/s
+
+running (0m51.0s), 000/050 VUs, 24 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m51.0s/7m48s  0.60 iters/s
+
+running (0m52.0s), 000/050 VUs, 25 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m52.0s/7m48s  0.60 iters/s
+
+running (0m53.0s), 000/050 VUs, 25 complete and 0 interrupted iterations
+carga   [  11% ] 000/050 VUs  0m53.0s/7m48s  0.60 iters/s
+
+running (0m54.0s), 000/050 VUs, 26 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m54.0s/7m48s  0.60 iters/s
+
+running (0m55.0s), 000/050 VUs, 26 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m55.0s/7m48s  0.60 iters/s
+
+running (0m56.0s), 000/050 VUs, 27 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m56.0s/7m48s  0.60 iters/s
+
+running (0m57.0s), 001/050 VUs, 27 complete and 0 interrupted iterations
+carga   [  12% ] 001/050 VUs  0m57.0s/7m48s  0.60 iters/s
+
+running (0m58.0s), 000/050 VUs, 28 complete and 0 interrupted iterations
+carga   [  12% ] 000/050 VUs  0m58.0s/7m48s  0.60 iters/s
+
+running (0m59.0s), 000/050 VUs, 29 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  0m59.0s/7m48s  0.60 iters/s
+
+running (1m00.0s), 000/050 VUs, 29 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m00.0s/7m48s  0.60 iters/s
+
+running (1m01.0s), 000/050 VUs, 30 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m01.0s/7m48s  0.60 iters/s
+
+running (1m02.0s), 000/050 VUs, 31 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m02.0s/7m48s  0.60 iters/s
+
+running (1m03.0s), 000/050 VUs, 31 complete and 0 interrupted iterations
+carga   [  13% ] 000/050 VUs  1m03.0s/7m48s  0.60 iters/s
+
+running (1m04.0s), 000/050 VUs, 32 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m04.0s/7m48s  0.60 iters/s
+
+running (1m05.0s), 000/050 VUs, 32 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m05.0s/7m48s  0.60 iters/s
+
+running (1m06.0s), 000/050 VUs, 33 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m06.0s/7m48s  0.60 iters/s
+
+running (1m07.0s), 000/050 VUs, 34 complete and 0 interrupted iterations
+carga   [  14% ] 000/050 VUs  1m07.0s/7m48s  0.60 iters/s
+
+running (1m08.0s), 000/050 VUs, 34 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m08.0s/7m48s  0.60 iters/s
+
+running (1m09.0s), 000/050 VUs, 35 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m09.0s/7m48s  0.60 iters/s
+
+running (1m10.0s), 000/050 VUs, 35 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m10.0s/7m48s  0.60 iters/s
+
+running (1m11.0s), 000/050 VUs, 36 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m11.0s/7m48s  0.60 iters/s
+
+running (1m12.0s), 000/050 VUs, 37 complete and 0 interrupted iterations
+carga   [  15% ] 000/050 VUs  1m12.0s/7m48s  0.60 iters/s
+
+running (1m13.0s), 000/050 VUs, 37 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m13.0s/7m48s  0.60 iters/s
+
+running (1m14.0s), 000/050 VUs, 38 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m14.0s/7m48s  0.60 iters/s
+
+running (1m15.0s), 000/050 VUs, 38 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m15.0s/7m48s  0.60 iters/s
+
+running (1m16.0s), 000/050 VUs, 39 complete and 0 interrupted iterations
+carga   [  16% ] 000/050 VUs  1m16.0s/7m48s  0.60 iters/s
+
+running (1m17.0s), 001/050 VUs, 39 complete and 0 interrupted iterations
+carga   [  16% ] 001/050 VUs  1m17.0s/7m48s  0.60 iters/s
+
+running (1m18.0s), 000/050 VUs, 40 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m18.0s/7m48s  0.60 iters/s
+
+running (1m19.0s), 000/050 VUs, 41 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m19.0s/7m48s  0.60 iters/s
+
+running (1m20.0s), 000/050 VUs, 41 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m20.0s/7m48s  0.60 iters/s
+
+running (1m21.0s), 000/050 VUs, 42 complete and 0 interrupted iterations
+carga   [  17% ] 000/050 VUs  1m21.0s/7m48s  0.60 iters/s
+
+running (1m22.0s), 000/050 VUs, 43 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m22.0s/7m48s  0.60 iters/s
+
+running (1m23.0s), 000/050 VUs, 43 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m23.0s/7m48s  0.60 iters/s
+
+running (1m24.0s), 000/050 VUs, 44 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m24.0s/7m48s  0.60 iters/s
+
+running (1m25.0s), 000/050 VUs, 44 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m25.0s/7m48s  0.60 iters/s
+
+running (1m26.0s), 000/050 VUs, 45 complete and 0 interrupted iterations
+carga   [  18% ] 000/050 VUs  1m26.0s/7m48s  0.60 iters/s
+
+running (1m27.0s), 001/050 VUs, 45 complete and 0 interrupted iterations
+carga   [  19% ] 001/050 VUs  1m27.0s/7m48s  0.60 iters/s
+
+running (1m28.0s), 000/050 VUs, 46 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m28.0s/7m48s  0.60 iters/s
+
+running (1m29.0s), 000/050 VUs, 47 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m29.0s/7m48s  0.60 iters/s
+
+running (1m30.0s), 000/050 VUs, 47 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m30.0s/7m48s  0.60 iters/s
+
+running (1m31.0s), 000/050 VUs, 48 complete and 0 interrupted iterations
+carga   [  19% ] 000/050 VUs  1m31.0s/7m48s  0.60 iters/s
+
+running (1m32.0s), 000/050 VUs, 49 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m32.0s/7m48s  0.60 iters/s
+
+running (1m33.0s), 000/050 VUs, 49 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m33.0s/7m48s  0.60 iters/s
+
+running (1m34.0s), 000/050 VUs, 50 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m34.0s/7m48s  0.60 iters/s
+
+running (1m35.0s), 000/050 VUs, 50 complete and 0 interrupted iterations
+carga   [  20% ] 000/050 VUs  1m35.0s/7m48s  0.60 iters/s
+
+running (1m36.0s), 000/050 VUs, 51 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m36.0s/7m48s  0.61 iters/s
+
+running (1m37.0s), 000/050 VUs, 52 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m37.0s/7m48s  0.67 iters/s
+
+running (1m38.0s), 000/050 VUs, 52 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m38.0s/7m48s  0.67 iters/s
+
+running (1m39.0s), 000/050 VUs, 53 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m39.0s/7m48s  0.74 iters/s
+
+running (1m40.0s), 000/050 VUs, 54 complete and 0 interrupted iterations
+carga   [  21% ] 000/050 VUs  1m40.0s/7m48s  0.81 iters/s
+
+running (1m41.0s), 001/050 VUs, 54 complete and 0 interrupted iterations
+carga   [  22% ] 001/050 VUs  1m41.0s/7m48s  0.87 iters/s
+
+running (1m42.0s), 001/050 VUs, 55 complete and 0 interrupted iterations
+carga   [  22% ] 001/050 VUs  1m42.0s/7m48s  0.92 iters/s
+
+running (1m43.0s), 000/050 VUs, 56 complete and 0 interrupted iterations
+carga   [  22% ] 000/050 VUs  1m43.0s/7m48s  0.92 iters/s
+
+running (1m44.0s), 000/050 VUs, 57 complete and 0 interrupted iterations
+carga   [  22% ] 000/050 VUs  1m44.0s/7m48s  0.97 iters/s
+
+running (1m45.0s), 000/050 VUs, 58 complete and 0 interrupted iterations
+carga   [  22% ] 000/050 VUs  1m45.0s/7m48s  1.02 iters/s
+
+running (1m46.0s), 001/050 VUs, 59 complete and 0 interrupted iterations
+carga   [  23% ] 001/050 VUs  1m46.0s/7m48s  1.12 iters/s
+
+running (1m47.0s), 001/050 VUs, 60 complete and 0 interrupted iterations
+carga   [  23% ] 001/050 VUs  1m47.0s/7m48s  1.16 iters/s
+
+running (1m48.0s), 001/050 VUs, 61 complete and 0 interrupted iterations
+carga   [  23% ] 001/050 VUs  1m48.0s/7m48s  1.20 iters/s
+
+running (1m49.0s), 000/050 VUs, 63 complete and 0 interrupted iterations
+carga   [  23% ] 000/050 VUs  1m49.0s/7m48s  1.24 iters/s
+
+running (1m50.0s), 000/050 VUs, 64 complete and 0 interrupted iterations
+carga   [  23% ] 000/050 VUs  1m50.0s/7m48s  1.28 iters/s
+
+running (1m51.0s), 001/050 VUs, 65 complete and 0 interrupted iterations
+carga   [  24% ] 001/050 VUs  1m51.0s/7m48s  1.36 iters/s
+
+running (1m52.0s), 000/050 VUs, 67 complete and 0 interrupted iterations
+carga   [  24% ] 000/050 VUs  1m52.0s/7m48s  1.40 iters/s
+
+running (1m53.0s), 000/050 VUs, 68 complete and 0 interrupted iterations
+carga   [  24% ] 000/050 VUs  1m53.0s/7m48s  1.43 iters/s
+
+running (1m54.0s), 001/050 VUs, 69 complete and 0 interrupted iterations
+carga   [  24% ] 001/050 VUs  1m54.0s/7m48s  1.50 iters/s
+
+running (1m55.0s), 000/050 VUs, 71 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m55.0s/7m48s  1.53 iters/s
+
+running (1m56.0s), 000/050 VUs, 73 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m56.0s/7m48s  1.60 iters/s
+
+running (1m57.0s), 001/050 VUs, 74 complete and 0 interrupted iterations
+carga   [  25% ] 001/050 VUs  1m57.0s/7m48s  1.66 iters/s
+
+running (1m58.0s), 000/050 VUs, 76 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m58.0s/7m48s  1.69 iters/s
+
+running (1m59.0s), 000/050 VUs, 78 complete and 0 interrupted iterations
+carga   [  25% ] 000/050 VUs  1m59.0s/7m48s  1.75 iters/s
+
+running (2m00.0s), 001/050 VUs, 79 complete and 0 interrupted iterations
+carga   [  26% ] 001/050 VUs  2m00.0s/7m48s  1.80 iters/s
+
+running (2m01.0s), 001/050 VUs, 81 complete and 0 interrupted iterations
+carga   [  26% ] 001/050 VUs  2m01.0s/7m48s  1.80 iters/s
+
+running (2m02.0s), 000/050 VUs, 83 complete and 0 interrupted iterations
+carga   [  26% ] 000/050 VUs  2m02.0s/7m48s  1.80 iters/s
+
+running (2m03.0s), 000/050 VUs, 85 complete and 0 interrupted iterations
+carga   [  26% ] 000/050 VUs  2m03.0s/7m48s  1.80 iters/s
+
+running (2m04.0s), 000/050 VUs, 87 complete and 0 interrupted iterations
+carga   [  26% ] 000/050 VUs  2m04.0s/7m48s  1.80 iters/s
+
+running (2m05.0s), 001/050 VUs, 88 complete and 0 interrupted iterations
+carga   [  27% ] 001/050 VUs  2m05.0s/7m48s  1.80 iters/s
+
+running (2m06.0s), 001/050 VUs, 90 complete and 0 interrupted iterations
+carga   [  27% ] 001/050 VUs  2m06.0s/7m48s  1.80 iters/s
+
+running (2m07.0s), 000/050 VUs, 92 complete and 0 interrupted iterations
+carga   [  27% ] 000/050 VUs  2m07.0s/7m48s  1.80 iters/s
+
+running (2m08.0s), 000/050 VUs, 94 complete and 0 interrupted iterations
+carga   [  27% ] 000/050 VUs  2m08.0s/7m48s  1.80 iters/s
+
+running (2m09.0s), 000/050 VUs, 96 complete and 0 interrupted iterations
+carga   [  28% ] 000/050 VUs  2m09.0s/7m48s  1.80 iters/s
+
+running (2m10.0s), 001/050 VUs, 97 complete and 0 interrupted iterations
+carga   [  28% ] 001/050 VUs  2m10.0s/7m48s  1.80 iters/s
+
+running (2m11.0s), 001/050 VUs, 99 complete and 0 interrupted iterations
+carga   [  28% ] 001/050 VUs  2m11.0s/7m48s  1.80 iters/s
+
+running (2m12.0s), 000/050 VUs, 101 complete and 0 interrupted iterations
+carga   [  28% ] 000/050 VUs  2m12.0s/7m48s  1.80 iters/s
+
+running (2m13.0s), 000/050 VUs, 103 complete and 0 interrupted iterations
+carga   [  28% ] 000/050 VUs  2m13.0s/7m48s  1.80 iters/s
+
+running (2m14.0s), 000/050 VUs, 105 complete and 0 interrupted iterations
+carga   [  29% ] 000/050 VUs  2m14.0s/7m48s  1.80 iters/s
+
+running (2m15.0s), 001/050 VUs, 106 complete and 0 interrupted iterations
+carga   [  29% ] 001/050 VUs  2m15.0s/7m48s  1.80 iters/s
+
+running (2m16.0s), 001/050 VUs, 108 complete and 0 interrupted iterations
+carga   [  29% ] 001/050 VUs  2m16.0s/7m48s  1.80 iters/s
+
+running (2m17.0s), 000/050 VUs, 110 complete and 0 interrupted iterations
+carga   [  29% ] 000/050 VUs  2m17.0s/7m48s  1.80 iters/s
+
+running (2m18.0s), 000/050 VUs, 112 complete and 0 interrupted iterations
+carga   [  29% ] 000/050 VUs  2m18.0s/7m48s  1.80 iters/s
+
+running (2m19.0s), 001/050 VUs, 113 complete and 0 interrupted iterations
+carga   [  30% ] 001/050 VUs  2m19.0s/7m48s  1.80 iters/s
+
+running (2m20.0s), 001/050 VUs, 115 complete and 0 interrupted iterations
+carga   [  30% ] 001/050 VUs  2m20.0s/7m48s  1.80 iters/s
+
+running (2m21.0s), 001/050 VUs, 117 complete and 0 interrupted iterations
+carga   [  30% ] 001/050 VUs  2m21.0s/7m48s  1.80 iters/s
+
+running (2m22.0s), 000/050 VUs, 119 complete and 0 interrupted iterations
+carga   [  30% ] 000/050 VUs  2m22.0s/7m48s  1.80 iters/s
+
+running (2m23.0s), 000/050 VUs, 121 complete and 0 interrupted iterations
+carga   [  31% ] 000/050 VUs  2m23.0s/7m48s  1.80 iters/s
+
+running (2m24.0s), 000/050 VUs, 123 complete and 0 interrupted iterations
+carga   [  31% ] 000/050 VUs  2m24.0s/7m48s  1.80 iters/s
+
+running (2m25.0s), 001/050 VUs, 124 complete and 0 interrupted iterations
+carga   [  31% ] 001/050 VUs  2m25.0s/7m48s  1.80 iters/s
+
+running (2m26.0s), 001/050 VUs, 126 complete and 0 interrupted iterations
+carga   [  31% ] 001/050 VUs  2m26.0s/7m48s  1.80 iters/s
+
+running (2m27.0s), 000/050 VUs, 128 complete and 0 interrupted iterations
+carga   [  31% ] 000/050 VUs  2m27.0s/7m48s  1.80 iters/s
+
+running (2m28.0s), 000/050 VUs, 130 complete and 0 interrupted iterations
+carga   [  32% ] 000/050 VUs  2m28.0s/7m48s  1.80 iters/s
+
+running (2m29.0s), 001/050 VUs, 131 complete and 0 interrupted iterations
+carga   [  32% ] 001/050 VUs  2m29.0s/7m48s  1.80 iters/s
+
+running (2m30.0s), 001/050 VUs, 133 complete and 0 interrupted iterations
+carga   [  32% ] 001/050 VUs  2m30.0s/7m48s  1.80 iters/s
+
+running (2m31.0s), 001/050 VUs, 135 complete and 0 interrupted iterations
+carga   [  32% ] 001/050 VUs  2m31.0s/7m48s  1.80 iters/s
+
+running (2m32.0s), 000/050 VUs, 137 complete and 0 interrupted iterations
+carga   [  32% ] 000/050 VUs  2m32.0s/7m48s  1.80 iters/s
+
+running (2m33.0s), 000/050 VUs, 139 complete and 0 interrupted iterations
+carga   [  33% ] 000/050 VUs  2m33.0s/7m48s  1.80 iters/s
+
+running (2m34.0s), 000/050 VUs, 141 complete and 0 interrupted iterations
+carga   [  33% ] 000/050 VUs  2m34.0s/7m48s  1.80 iters/s
+
+running (2m35.0s), 001/050 VUs, 142 complete and 0 interrupted iterations
+carga   [  33% ] 001/050 VUs  2m35.0s/7m48s  1.80 iters/s
+
+running (2m36.0s), 001/050 VUs, 144 complete and 0 interrupted iterations
+carga   [  33% ] 001/050 VUs  2m36.0s/7m48s  1.80 iters/s
+
+running (2m37.0s), 000/050 VUs, 146 complete and 0 interrupted iterations
+carga   [  34% ] 000/050 VUs  2m37.0s/7m48s  1.80 iters/s
+
+running (2m38.0s), 000/050 VUs, 148 complete and 0 interrupted iterations
+carga   [  34% ] 000/050 VUs  2m38.0s/7m48s  1.80 iters/s
+
+running (2m39.0s), 000/050 VUs, 150 complete and 0 interrupted iterations
+carga   [  34% ] 000/050 VUs  2m39.0s/7m48s  1.80 iters/s
+
+running (2m40.0s), 001/050 VUs, 151 complete and 0 interrupted iterations
+carga   [  34% ] 001/050 VUs  2m40.0s/7m48s  1.80 iters/s
+
+running (2m41.0s), 001/050 VUs, 153 complete and 0 interrupted iterations
+carga   [  34% ] 001/050 VUs  2m41.0s/7m48s  1.80 iters/s
+
+running (2m42.0s), 000/050 VUs, 155 complete and 0 interrupted iterations
+carga   [  35% ] 000/050 VUs  2m42.0s/7m48s  1.80 iters/s
+
+running (2m43.0s), 000/050 VUs, 157 complete and 0 interrupted iterations
+carga   [  35% ] 000/050 VUs  2m43.0s/7m48s  1.80 iters/s
+
+running (2m44.0s), 000/050 VUs, 159 complete and 0 interrupted iterations
+carga   [  35% ] 000/050 VUs  2m44.0s/7m48s  1.80 iters/s
+
+running (2m45.0s), 001/050 VUs, 160 complete and 0 interrupted iterations
+carga   [  35% ] 001/050 VUs  2m45.0s/7m48s  1.80 iters/s
+
+running (2m46.0s), 001/050 VUs, 162 complete and 0 interrupted iterations
+carga   [  35% ] 001/050 VUs  2m46.0s/7m48s  1.80 iters/s
+
+running (2m47.0s), 000/050 VUs, 164 complete and 0 interrupted iterations
+carga   [  36% ] 000/050 VUs  2m47.0s/7m48s  1.80 iters/s
+
+running (2m48.0s), 000/050 VUs, 166 complete and 0 interrupted iterations
+carga   [  36% ] 000/050 VUs  2m48.0s/7m48s  1.80 iters/s
+
+running (2m49.0s), 000/050 VUs, 168 complete and 0 interrupted iterations
+carga   [  36% ] 000/050 VUs  2m49.0s/7m48s  1.80 iters/s
+
+running (2m50.0s), 001/050 VUs, 169 complete and 0 interrupted iterations
+carga   [  36% ] 001/050 VUs  2m50.0s/7m48s  1.80 iters/s
+
+running (2m51.0s), 001/050 VUs, 171 complete and 0 interrupted iterations
+carga   [  37% ] 001/050 VUs  2m51.0s/7m48s  1.80 iters/s
+
+running (2m52.0s), 000/050 VUs, 173 complete and 0 interrupted iterations
+carga   [  37% ] 000/050 VUs  2m52.0s/7m48s  1.80 iters/s
+
+running (2m53.0s), 000/050 VUs, 175 complete and 0 interrupted iterations
+carga   [  37% ] 000/050 VUs  2m53.0s/7m48s  1.80 iters/s
+
+running (2m54.0s), 000/050 VUs, 177 complete and 0 interrupted iterations
+carga   [  37% ] 000/050 VUs  2m54.0s/7m48s  1.80 iters/s
+
+running (2m55.0s), 001/050 VUs, 178 complete and 0 interrupted iterations
+carga   [  37% ] 001/050 VUs  2m55.0s/7m48s  1.80 iters/s
+
+running (2m56.0s), 001/050 VUs, 180 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  2m56.0s/7m48s  1.80 iters/s
+
+running (2m57.0s), 000/050 VUs, 182 complete and 0 interrupted iterations
+carga   [  38% ] 000/050 VUs  2m57.0s/7m48s  1.80 iters/s
+
+running (2m58.0s), 000/050 VUs, 184 complete and 0 interrupted iterations
+carga   [  38% ] 000/050 VUs  2m58.0s/7m48s  1.80 iters/s
+
+running (2m59.0s), 001/050 VUs, 185 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  2m59.0s/7m48s  1.80 iters/s
+
+running (3m00.0s), 001/050 VUs, 187 complete and 0 interrupted iterations
+carga   [  38% ] 001/050 VUs  3m00.0s/7m48s  1.80 iters/s
+
+running (3m01.0s), 001/050 VUs, 189 complete and 0 interrupted iterations
+carga   [  39% ] 001/050 VUs  3m01.0s/7m48s  1.80 iters/s
+
+running (3m02.0s), 000/050 VUs, 191 complete and 0 interrupted iterations
+carga   [  39% ] 000/050 VUs  3m02.0s/7m48s  1.80 iters/s
+
+running (3m03.0s), 000/050 VUs, 193 complete and 0 interrupted iterations
+carga   [  39% ] 000/050 VUs  3m03.0s/7m48s  1.80 iters/s
+
+running (3m04.0s), 000/050 VUs, 195 complete and 0 interrupted iterations
+carga   [  39% ] 000/050 VUs  3m04.0s/7m48s  1.80 iters/s
+
+running (3m05.0s), 001/050 VUs, 196 complete and 0 interrupted iterations
+carga   [  40% ] 001/050 VUs  3m05.0s/7m48s  1.80 iters/s
+
+running (3m06.0s), 001/050 VUs, 198 complete and 0 interrupted iterations
+carga   [  40% ] 001/050 VUs  3m06.0s/7m48s  1.80 iters/s
+
+running (3m07.0s), 000/050 VUs, 200 complete and 0 interrupted iterations
+carga   [  40% ] 000/050 VUs  3m07.0s/7m48s  1.80 iters/s
+
+running (3m08.0s), 000/050 VUs, 202 complete and 0 interrupted iterations
+carga   [  40% ] 000/050 VUs  3m08.0s/7m48s  1.80 iters/s
+
+running (3m09.0s), 000/050 VUs, 204 complete and 0 interrupted iterations
+carga   [  40% ] 000/050 VUs  3m09.0s/7m48s  1.80 iters/s
+
+running (3m10.0s), 001/050 VUs, 205 complete and 0 interrupted iterations
+carga   [  41% ] 001/050 VUs  3m10.0s/7m48s  1.80 iters/s
+
+running (3m11.0s), 001/050 VUs, 207 complete and 0 interrupted iterations
+carga   [  41% ] 001/050 VUs  3m11.0s/7m48s  1.80 iters/s
+
+running (3m12.0s), 000/050 VUs, 209 complete and 0 interrupted iterations
+carga   [  41% ] 000/050 VUs  3m12.0s/7m48s  1.80 iters/s
+
+running (3m13.0s), 000/050 VUs, 211 complete and 0 interrupted iterations
+carga   [  41% ] 000/050 VUs  3m13.0s/7m48s  1.80 iters/s
+
+running (3m14.0s), 000/050 VUs, 213 complete and 0 interrupted iterations
+carga   [  41% ] 000/050 VUs  3m14.0s/7m48s  1.80 iters/s
+
+running (3m15.0s), 001/050 VUs, 214 complete and 0 interrupted iterations
+carga   [  42% ] 001/050 VUs  3m15.0s/7m48s  1.80 iters/s
+
+running (3m16.0s), 001/050 VUs, 216 complete and 0 interrupted iterations
+carga   [  42% ] 001/050 VUs  3m16.0s/7m48s  1.80 iters/s
+
+running (3m17.0s), 000/050 VUs, 218 complete and 0 interrupted iterations
+carga   [  42% ] 000/050 VUs  3m17.0s/7m48s  1.80 iters/s
+
+running (3m18.0s), 000/050 VUs, 220 complete and 0 interrupted iterations
+carga   [  42% ] 000/050 VUs  3m18.0s/7m48s  1.80 iters/s
+
+running (3m19.0s), 000/050 VUs, 222 complete and 0 interrupted iterations
+carga   [  43% ] 000/050 VUs  3m19.0s/7m48s  1.80 iters/s
+
+running (3m20.0s), 001/050 VUs, 223 complete and 0 interrupted iterations
+carga   [  43% ] 001/050 VUs  3m20.0s/7m48s  1.80 iters/s
+
+running (3m21.0s), 001/050 VUs, 225 complete and 0 interrupted iterations
+carga   [  43% ] 001/050 VUs  3m21.0s/7m48s  1.80 iters/s
+
+running (3m22.0s), 000/050 VUs, 227 complete and 0 interrupted iterations
+carga   [  43% ] 000/050 VUs  3m22.0s/7m48s  1.80 iters/s
+
+running (3m23.0s), 000/050 VUs, 229 complete and 0 interrupted iterations
+carga   [  43% ] 000/050 VUs  3m23.0s/7m48s  1.80 iters/s
+
+running (3m24.0s), 000/050 VUs, 231 complete and 0 interrupted iterations
+carga   [  44% ] 000/050 VUs  3m24.0s/7m48s  1.80 iters/s
+
+running (3m25.0s), 001/050 VUs, 232 complete and 0 interrupted iterations
+carga   [  44% ] 001/050 VUs  3m25.0s/7m48s  1.80 iters/s
+
+running (3m26.0s), 001/050 VUs, 234 complete and 0 interrupted iterations
+carga   [  44% ] 001/050 VUs  3m26.0s/7m48s  1.80 iters/s
+
+running (3m27.0s), 000/050 VUs, 236 complete and 0 interrupted iterations
+carga   [  44% ] 000/050 VUs  3m27.0s/7m48s  1.80 iters/s
+
+running (3m28.0s), 000/050 VUs, 238 complete and 0 interrupted iterations
+carga   [  44% ] 000/050 VUs  3m28.0s/7m48s  1.80 iters/s
+
+running (3m29.0s), 001/050 VUs, 239 complete and 0 interrupted iterations
+carga   [  45% ] 001/050 VUs  3m29.0s/7m48s  1.80 iters/s
+
+running (3m30.0s), 001/050 VUs, 241 complete and 0 interrupted iterations
+carga   [  45% ] 001/050 VUs  3m30.0s/7m48s  1.80 iters/s
+
+running (3m31.0s), 001/050 VUs, 243 complete and 0 interrupted iterations
+carga   [  45% ] 001/050 VUs  3m31.0s/7m48s  1.80 iters/s
+
+running (3m32.0s), 000/050 VUs, 245 complete and 0 interrupted iterations
+carga   [  45% ] 000/050 VUs  3m32.0s/7m48s  1.80 iters/s
+
+running (3m33.0s), 000/050 VUs, 247 complete and 0 interrupted iterations
+carga   [  46% ] 000/050 VUs  3m33.0s/7m48s  1.80 iters/s
+
+running (3m34.0s), 000/050 VUs, 249 complete and 0 interrupted iterations
+carga   [  46% ] 000/050 VUs  3m34.0s/7m48s  1.80 iters/s
+
+running (3m35.0s), 001/050 VUs, 250 complete and 0 interrupted iterations
+carga   [  46% ] 001/050 VUs  3m35.0s/7m48s  1.80 iters/s
+
+running (3m36.0s), 001/050 VUs, 252 complete and 0 interrupted iterations
+carga   [  46% ] 001/050 VUs  3m36.0s/7m48s  1.82 iters/s
+
+running (3m37.0s), 000/050 VUs, 254 complete and 0 interrupted iterations
+carga   [  46% ] 000/050 VUs  3m37.0s/7m48s  1.86 iters/s
+
+running (3m38.0s), 000/050 VUs, 256 complete and 0 interrupted iterations
+carga   [  47% ] 000/050 VUs  3m38.0s/7m48s  1.96 iters/s
+
+running (3m39.0s), 000/050 VUs, 258 complete and 0 interrupted iterations
+carga   [  47% ] 000/050 VUs  3m39.0s/7m48s  2.05 iters/s
+
+running (3m40.0s), 001/050 VUs, 260 complete and 0 interrupted iterations
+carga   [  47% ] 001/050 VUs  3m40.0s/7m48s  2.18 iters/s
+
+running (3m41.0s), 001/050 VUs, 262 complete and 0 interrupted iterations
+carga   [  47% ] 001/050 VUs  3m41.0s/7m48s  2.26 iters/s
+
+running (3m42.0s), 001/050 VUs, 264 complete and 0 interrupted iterations
+carga   [  47% ] 001/050 VUs  3m42.0s/7m48s  2.34 iters/s
+
+running (3m43.0s), 000/050 VUs, 267 complete and 0 interrupted iterations
+carga   [  48% ] 000/050 VUs  3m43.0s/7m48s  2.42 iters/s
+
+running (3m44.0s), 001/050 VUs, 269 complete and 0 interrupted iterations
+carga   [  48% ] 001/050 VUs  3m44.0s/7m48s  2.53 iters/s
+
+running (3m45.0s), 001/050 VUs, 272 complete and 0 interrupted iterations
+carga   [  48% ] 001/050 VUs  3m45.0s/7m48s  2.64 iters/s
+
+running (3m46.0s), 001/050 VUs, 274 complete and 0 interrupted iterations
+carga   [  48% ] 001/050 VUs  3m46.0s/7m48s  2.71 iters/s
+
+running (3m47.0s), 001/050 VUs, 277 complete and 0 interrupted iterations
+carga   [  48% ] 001/050 VUs  3m47.0s/7m48s  2.81 iters/s
+
+running (3m48.0s), 001/050 VUs, 280 complete and 0 interrupted iterations
+carga   [  49% ] 001/050 VUs  3m48.0s/7m48s  2.90 iters/s
+
+running (3m49.0s), 001/050 VUs, 283 complete and 0 interrupted iterations
+carga   [  49% ] 001/050 VUs  3m49.0s/7m48s  3.00 iters/s
+
+running (3m50.0s), 001/050 VUs, 286 complete and 0 interrupted iterations
+carga   [  49% ] 001/050 VUs  3m50.0s/7m48s  3.09 iters/s
+
+running (3m51.0s), 001/050 VUs, 289 complete and 0 interrupted iterations
+carga   [  49% ] 001/050 VUs  3m51.0s/7m48s  3.17 iters/s
+
+running (3m52.0s), 001/050 VUs, 292 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m52.0s/7m48s  3.26 iters/s
+
+running (3m53.0s), 001/050 VUs, 295 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m53.0s/7m48s  3.34 iters/s
+
+running (3m54.0s), 001/050 VUs, 299 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m54.0s/7m48s  3.45 iters/s
+
+running (3m55.0s), 001/050 VUs, 302 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m55.0s/7m48s  3.53 iters/s
+
+running (3m56.0s), 001/050 VUs, 306 complete and 0 interrupted iterations
+carga   [  50% ] 001/050 VUs  3m56.0s/7m48s  3.63 iters/s
+
+running (3m57.0s), 002/050 VUs, 309 complete and 0 interrupted iterations
+carga   [  51% ] 002/050 VUs  3m57.0s/7m48s  3.73 iters/s
+
+running (3m58.0s), 002/050 VUs, 312 complete and 0 interrupted iterations
+carga   [  51% ] 002/050 VUs  3m58.0s/7m48s  3.81 iters/s
+
+running (3m59.0s), 005/050 VUs, 313 complete and 0 interrupted iterations
+carga   [  51% ] 005/050 VUs  3m59.0s/7m48s  3.90 iters/s
+
+running (4m00.0s), 007/050 VUs, 315 complete and 0 interrupted iterations
+carga   [  51% ] 007/050 VUs  4m00.0s/7m48s  3.99 iters/s
+
+running (4m01.0s), 011/050 VUs, 315 complete and 0 interrupted iterations
+carga   [  51% ] 011/050 VUs  4m01.0s/7m48s  4.00 iters/s
+
+running (4m02.0s), 014/050 VUs, 316 complete and 0 interrupted iterations
+carga   [  52% ] 014/050 VUs  4m02.0s/7m48s  4.00 iters/s
+
+running (4m03.0s), 018/050 VUs, 316 complete and 0 interrupted iterations
+carga   [  52% ] 018/050 VUs  4m03.0s/7m48s  4.00 iters/s
+
+running (4m04.0s), 021/050 VUs, 317 complete and 0 interrupted iterations
+carga   [  52% ] 021/050 VUs  4m04.0s/7m48s  4.00 iters/s
+
+running (4m05.0s), 024/050 VUs, 318 complete and 0 interrupted iterations
+carga   [  52% ] 024/050 VUs  4m05.0s/7m48s  4.00 iters/s
+
+running (4m06.0s), 025/050 VUs, 321 complete and 0 interrupted iterations
+carga   [  53% ] 025/050 VUs  4m06.0s/7m48s  4.00 iters/s
+
+running (4m07.0s), 027/050 VUs, 323 complete and 0 interrupted iterations
+carga   [  53% ] 027/050 VUs  4m07.0s/7m48s  4.00 iters/s
+
+running (4m08.0s), 031/050 VUs, 323 complete and 0 interrupted iterations
+carga   [  53% ] 031/050 VUs  4m08.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m09.0s), 034/050 VUs, 324 complete and 0 interrupted iterations
+carga   [  53% ] 034/050 VUs  4m09.0s/7m48s  4.00 iters/s
+
+running (4m10.0s), 038/050 VUs, 324 complete and 0 interrupted iterations
+carga   [  53% ] 038/050 VUs  4m10.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m11.0s), 039/050 VUs, 327 complete and 0 interrupted iterations
+carga   [  54% ] 039/050 VUs  4m11.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m12.0s), 040/050 VUs, 330 complete and 0 interrupted iterations
+carga   [  54% ] 040/050 VUs  4m12.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m13.0s), 040/050 VUs, 334 complete and 0 interrupted iterations
+carga   [  54% ] 040/050 VUs  4m13.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m14.0s), 040/050 VUs, 338 complete and 0 interrupted iterations
+carga   [  54% ] 040/050 VUs  4m14.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m15.0s), 040/050 VUs, 342 complete and 0 interrupted iterations
+carga   [  54% ] 040/050 VUs  4m15.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m16.0s), 040/050 VUs, 346 complete and 0 interrupted iterations
+carga   [  55% ] 040/050 VUs  4m16.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m17.0s), 040/050 VUs, 350 complete and 0 interrupted iterations
+carga   [  55% ] 040/050 VUs  4m17.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m18.0s), 040/050 VUs, 354 complete and 0 interrupted iterations
+carga   [  55% ] 040/050 VUs  4m18.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m19.0s), 040/050 VUs, 358 complete and 0 interrupted iterations
+carga   [  55% ] 040/050 VUs  4m19.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m20.0s), 040/050 VUs, 362 complete and 0 interrupted iterations
+carga   [  56% ] 040/050 VUs  4m20.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m21.0s), 040/050 VUs, 366 complete and 0 interrupted iterations
+carga   [  56% ] 040/050 VUs  4m21.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m22.0s), 040/050 VUs, 370 complete and 0 interrupted iterations
+carga   [  56% ] 040/050 VUs  4m22.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:40Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:40Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:40Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:40Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m23.0s), 040/050 VUs, 374 complete and 0 interrupted iterations
+carga   [  56% ] 040/050 VUs  4m23.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:41Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:41Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:41Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:41Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m24.0s), 040/050 VUs, 378 complete and 0 interrupted iterations
+carga   [  56% ] 040/050 VUs  4m24.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m25.0s), 040/050 VUs, 382 complete and 0 interrupted iterations
+carga   [  57% ] 040/050 VUs  4m25.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m26.0s), 040/050 VUs, 386 complete and 0 interrupted iterations
+carga   [  57% ] 040/050 VUs  4m26.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m27.0s), 040/050 VUs, 390 complete and 0 interrupted iterations
+carga   [  57% ] 040/050 VUs  4m27.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:45Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:45Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:45Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:45Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m28.0s), 040/050 VUs, 394 complete and 0 interrupted iterations
+carga   [  57% ] 040/050 VUs  4m28.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:46Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:46Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:46Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:46Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m29.0s), 040/050 VUs, 398 complete and 0 interrupted iterations
+carga   [  57% ] 040/050 VUs  4m29.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m30.0s), 040/050 VUs, 402 complete and 0 interrupted iterations
+carga   [  58% ] 040/050 VUs  4m30.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:48Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:48Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:48Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:48Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m31.0s), 040/050 VUs, 406 complete and 0 interrupted iterations
+carga   [  58% ] 040/050 VUs  4m31.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m32.0s), 040/050 VUs, 410 complete and 0 interrupted iterations
+carga   [  58% ] 040/050 VUs  4m32.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m33.0s), 040/050 VUs, 414 complete and 0 interrupted iterations
+carga   [  58% ] 040/050 VUs  4m33.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m34.0s), 040/050 VUs, 418 complete and 0 interrupted iterations
+carga   [  59% ] 040/050 VUs  4m34.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m35.0s), 040/050 VUs, 422 complete and 0 interrupted iterations
+carga   [  59% ] 040/050 VUs  4m35.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m36.0s), 040/050 VUs, 426 complete and 0 interrupted iterations
+carga   [  59% ] 040/050 VUs  4m36.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m37.0s), 040/050 VUs, 430 complete and 0 interrupted iterations
+carga   [  59% ] 040/050 VUs  4m37.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m38.0s), 040/050 VUs, 434 complete and 0 interrupted iterations
+carga   [  59% ] 040/050 VUs  4m38.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m39.0s), 040/050 VUs, 438 complete and 0 interrupted iterations
+carga   [  60% ] 040/050 VUs  4m39.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m40.0s), 040/050 VUs, 442 complete and 0 interrupted iterations
+carga   [  60% ] 040/050 VUs  4m40.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m41.0s), 040/050 VUs, 446 complete and 0 interrupted iterations
+carga   [  60% ] 040/050 VUs  4m41.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:57:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:57:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m42.0s), 040/050 VUs, 450 complete and 0 interrupted iterations
+carga   [  60% ] 040/050 VUs  4m42.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42052->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42066->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42084->127.0.0.1:30002: read: connection reset by peer"
+
+running (4m43.0s), 036/050 VUs, 458 complete and 0 interrupted iterations
+carga   [  60% ] 036/050 VUs  4m43.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42086->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42100->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42116->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m44.0s), 033/050 VUs, 465 complete and 0 interrupted iterations
+carga   [  61% ] 033/050 VUs  4m44.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m45.0s), 032/050 VUs, 470 complete and 0 interrupted iterations
+carga   [  61% ] 032/050 VUs  4m45.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42162->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m46.0s), 031/050 VUs, 475 complete and 0 interrupted iterations
+carga   [  61% ] 031/050 VUs  4m46.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42186->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m47.0s), 030/050 VUs, 480 complete and 0 interrupted iterations
+carga   [  61% ] 030/050 VUs  4m47.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42236->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m48.0s), 029/050 VUs, 485 complete and 0 interrupted iterations
+carga   [  62% ] 029/050 VUs  4m48.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m49.0s), 028/050 VUs, 490 complete and 0 interrupted iterations
+carga   [  62% ] 028/050 VUs  4m49.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m50.0s), 027/050 VUs, 495 complete and 0 interrupted iterations
+carga   [  62% ] 027/050 VUs  4m50.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m51.0s), 026/050 VUs, 500 complete and 0 interrupted iterations
+carga   [  62% ] 026/050 VUs  4m51.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35002->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m52.0s), 025/050 VUs, 505 complete and 0 interrupted iterations
+carga   [  62% ] 025/050 VUs  4m52.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:10Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+
+running (4m53.0s), 028/050 VUs, 506 complete and 0 interrupted iterations
+carga   [  63% ] 028/050 VUs  4m53.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:11Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35070->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:11Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m54.0s), 030/050 VUs, 508 complete and 0 interrupted iterations
+carga   [  63% ] 030/050 VUs  4m54.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35126->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m55.0s), 030/050 VUs, 512 complete and 0 interrupted iterations
+carga   [  63% ] 030/050 VUs  4m55.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m56.0s), 030/050 VUs, 516 complete and 0 interrupted iterations
+carga   [  63% ] 030/050 VUs  4m56.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35208->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m57.0s), 030/050 VUs, 520 complete and 0 interrupted iterations
+carga   [  63% ] 030/050 VUs  4m57.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34934->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m58.0s), 030/050 VUs, 524 complete and 0 interrupted iterations
+carga   [  64% ] 030/050 VUs  4m58.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (4m59.0s), 030/050 VUs, 528 complete and 0 interrupted iterations
+carga   [  64% ] 030/050 VUs  4m59.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35012->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m00.0s), 030/050 VUs, 532 complete and 0 interrupted iterations
+carga   [  64% ] 030/050 VUs  5m00.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35038->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m01.0s), 030/050 VUs, 536 complete and 0 interrupted iterations
+carga   [  64% ] 030/050 VUs  5m01.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35076->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m02.0s), 030/050 VUs, 540 complete and 0 interrupted iterations
+carga   [  65% ] 030/050 VUs  5m02.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35128->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m03.0s), 030/050 VUs, 544 complete and 0 interrupted iterations
+carga   [  65% ] 030/050 VUs  5m03.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35146->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m04.0s), 030/050 VUs, 548 complete and 0 interrupted iterations
+carga   [  65% ] 030/050 VUs  5m04.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35170->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m05.0s), 030/050 VUs, 552 complete and 0 interrupted iterations
+carga   [  65% ] 030/050 VUs  5m05.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:23Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35204->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:23Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:23Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:23Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m06.0s), 030/050 VUs, 556 complete and 0 interrupted iterations
+carga   [  65% ] 030/050 VUs  5m06.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:24Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35252->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:24Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:24Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:24Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m07.0s), 030/050 VUs, 560 complete and 0 interrupted iterations
+carga   [  66% ] 030/050 VUs  5m07.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:35296->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m08.0s), 030/050 VUs, 564 complete and 0 interrupted iterations
+carga   [  66% ] 030/050 VUs  5m08.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:49694->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m09.0s), 030/050 VUs, 568 complete and 0 interrupted iterations
+carga   [  66% ] 030/050 VUs  5m09.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:49732->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m10.0s), 030/050 VUs, 572 complete and 0 interrupted iterations
+carga   [  66% ] 030/050 VUs  5m10.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:49756->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m11.0s), 030/050 VUs, 576 complete and 0 interrupted iterations
+carga   [  66% ] 030/050 VUs  5m11.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m12.0s), 031/050 VUs, 579 complete and 0 interrupted iterations
+carga   [  67% ] 031/050 VUs  5m12.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:49830->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m13.0s), 031/050 VUs, 583 complete and 0 interrupted iterations
+carga   [  67% ] 031/050 VUs  5m13.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:49860->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m14.0s), 031/050 VUs, 587 complete and 0 interrupted iterations
+carga   [  67% ] 031/050 VUs  5m14.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:49906->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m15.0s), 031/050 VUs, 591 complete and 0 interrupted iterations
+carga   [  67% ] 031/050 VUs  5m15.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m16.0s), 031/050 VUs, 595 complete and 0 interrupted iterations
+carga   [  68% ] 031/050 VUs  5m16.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m17.0s), 031/050 VUs, 599 complete and 0 interrupted iterations
+carga   [  68% ] 031/050 VUs  5m17.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:50014->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m18.0s), 031/050 VUs, 603 complete and 0 interrupted iterations
+carga   [  68% ] 031/050 VUs  5m18.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m19.0s), 031/050 VUs, 607 complete and 0 interrupted iterations
+carga   [  68% ] 031/050 VUs  5m19.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:37Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m20.0s), 031/050 VUs, 611 complete and 0 interrupted iterations
+carga   [  68% ] 031/050 VUs  5m20.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:58:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m21.0s), 031/050 VUs, 615 complete and 0 interrupted iterations
+carga   [  69% ] 031/050 VUs  5m21.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:45828->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:45684->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:58:39Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:45712->127.0.0.1:30002: read: connection reset by peer"
+
+running (5m22.0s), 028/050 VUs, 622 complete and 0 interrupted iterations
+carga   [  69% ] 028/050 VUs  5m22.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:40Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:40Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:40Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m23.0s), 029/050 VUs, 625 complete and 0 interrupted iterations
+carga   [  69% ] 029/050 VUs  5m23.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:41Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:41Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:41Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m24.0s), 030/050 VUs, 628 complete and 0 interrupted iterations
+carga   [  69% ] 030/050 VUs  5m24.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m25.0s), 031/050 VUs, 631 complete and 0 interrupted iterations
+carga   [  69% ] 031/050 VUs  5m25.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m26.0s), 032/050 VUs, 634 complete and 0 interrupted iterations
+carga   [  70% ] 032/050 VUs  5m26.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m27.0s), 033/050 VUs, 637 complete and 0 interrupted iterations
+carga   [  70% ] 033/050 VUs  5m27.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:45Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:45Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m28.0s), 035/050 VUs, 639 complete and 0 interrupted iterations
+carga   [  70% ] 035/050 VUs  5m28.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:46Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:46Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m29.0s), 037/050 VUs, 641 complete and 0 interrupted iterations
+carga   [  70% ] 037/050 VUs  5m29.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m30.0s), 038/050 VUs, 644 complete and 0 interrupted iterations
+carga   [  71% ] 038/050 VUs  5m30.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:48Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:48Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:48Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m31.0s), 039/050 VUs, 647 complete and 0 interrupted iterations
+carga   [  71% ] 039/050 VUs  5m31.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m32.0s), 040/050 VUs, 650 complete and 0 interrupted iterations
+carga   [  71% ] 040/050 VUs  5m32.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m33.0s), 040/050 VUs, 654 complete and 0 interrupted iterations
+carga   [  71% ] 040/050 VUs  5m33.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:51Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m34.0s), 040/050 VUs, 658 complete and 0 interrupted iterations
+carga   [  71% ] 040/050 VUs  5m34.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m35.0s), 040/050 VUs, 662 complete and 0 interrupted iterations
+carga   [  72% ] 040/050 VUs  5m35.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:53Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m36.0s), 040/050 VUs, 666 complete and 0 interrupted iterations
+carga   [  72% ] 040/050 VUs  5m36.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m37.0s), 040/050 VUs, 670 complete and 0 interrupted iterations
+carga   [  72% ] 040/050 VUs  5m37.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:55Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m38.0s), 040/050 VUs, 674 complete and 0 interrupted iterations
+carga   [  72% ] 040/050 VUs  5m38.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:56Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m39.0s), 040/050 VUs, 678 complete and 0 interrupted iterations
+carga   [  72% ] 040/050 VUs  5m39.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:57Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m40.0s), 040/050 VUs, 682 complete and 0 interrupted iterations
+carga   [  73% ] 040/050 VUs  5m40.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:58Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m41.0s), 040/050 VUs, 686 complete and 0 interrupted iterations
+carga   [  73% ] 040/050 VUs  5m41.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:58:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:58:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m42.0s), 040/050 VUs, 690 complete and 0 interrupted iterations
+carga   [  73% ] 040/050 VUs  5m42.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:00Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m43.0s), 040/050 VUs, 694 complete and 0 interrupted iterations
+carga   [  73% ] 040/050 VUs  5m43.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:01Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m44.0s), 040/050 VUs, 698 complete and 0 interrupted iterations
+carga   [  73% ] 040/050 VUs  5m44.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m45.0s), 040/050 VUs, 702 complete and 0 interrupted iterations
+carga   [  74% ] 040/050 VUs  5m45.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m46.0s), 040/050 VUs, 706 complete and 0 interrupted iterations
+carga   [  74% ] 040/050 VUs  5m46.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m47.0s), 040/050 VUs, 710 complete and 0 interrupted iterations
+carga   [  74% ] 040/050 VUs  5m47.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:05Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m48.0s), 040/050 VUs, 714 complete and 0 interrupted iterations
+carga   [  74% ] 040/050 VUs  5m48.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m49.0s), 040/050 VUs, 718 complete and 0 interrupted iterations
+carga   [  75% ] 040/050 VUs  5m49.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m50.0s), 040/050 VUs, 722 complete and 0 interrupted iterations
+carga   [  75% ] 040/050 VUs  5m50.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m51.0s), 040/050 VUs, 726 complete and 0 interrupted iterations
+carga   [  75% ] 040/050 VUs  5m51.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m52.0s), 040/050 VUs, 730 complete and 0 interrupted iterations
+carga   [  75% ] 040/050 VUs  5m52.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:10Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:10Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:10Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:10Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m53.0s), 040/050 VUs, 734 complete and 0 interrupted iterations
+carga   [  75% ] 040/050 VUs  5m53.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:11Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:11Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:11Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:11Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m54.0s), 040/050 VUs, 738 complete and 0 interrupted iterations
+carga   [  76% ] 040/050 VUs  5m54.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m55.0s), 040/050 VUs, 742 complete and 0 interrupted iterations
+carga   [  76% ] 040/050 VUs  5m55.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34326->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34334->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": http: server closed idle connection"
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:13Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34346->127.0.0.1:30002: read: connection reset by peer"
+
+running (5m56.0s), 036/050 VUs, 750 complete and 0 interrupted iterations
+carga   [  76% ] 036/050 VUs  5m56.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34362->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34370->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34374->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m57.0s), 033/050 VUs, 757 complete and 0 interrupted iterations
+carga   [  76% ] 033/050 VUs  5m57.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:59:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m58.0s), 032/050 VUs, 762 complete and 0 interrupted iterations
+carga   [  76% ] 032/050 VUs  5m58.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:34392->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:16Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (5m59.0s), 031/050 VUs, 767 complete and 0 interrupted iterations
+carga   [  77% ] 031/050 VUs  5m59.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:54864->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m00.0s), 030/050 VUs, 772 complete and 0 interrupted iterations
+carga   [  77% ] 030/050 VUs  6m00.0s/7m48s  4.00 iters/s
+time="2026-12-08T22:59:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:54910->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:18Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m01.0s), 029/050 VUs, 777 complete and 0 interrupted iterations
+carga   [  77% ] 029/050 VUs  6m01.0s/7m48s  3.73 iters/s
+time="2026-12-08T22:59:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:54950->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m02.0s), 028/050 VUs, 782 complete and 0 interrupted iterations
+carga   [  77% ] 028/050 VUs  6m02.0s/7m48s  3.41 iters/s
+time="2026-12-08T22:59:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:54990->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m03.0s), 026/050 VUs, 787 complete and 0 interrupted iterations
+carga   [  78% ] 026/050 VUs  6m03.0s/7m48s  3.15 iters/s
+time="2026-12-08T22:59:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:55074->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:21Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m04.0s), 024/050 VUs, 792 complete and 0 interrupted iterations
+carga   [  78% ] 024/050 VUs  6m04.0s/7m48s  2.87 iters/s
+time="2026-12-08T22:59:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:55110->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m05.0s), 022/050 VUs, 797 complete and 0 interrupted iterations
+carga   [  78% ] 022/050 VUs  6m05.0s/7m48s  2.56 iters/s
+time="2026-12-08T22:59:23Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:55038->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m06.0s), 023/050 VUs, 798 complete and 0 interrupted iterations
+carga   [  78% ] 023/050 VUs  6m06.0s/7m48s  2.32 iters/s
+time="2026-12-08T22:59:24Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:55184->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:24Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m07.0s), 023/050 VUs, 800 complete and 0 interrupted iterations
+carga   [  78% ] 023/050 VUs  6m07.0s/7m48s  2.07 iters/s
+time="2026-12-08T22:59:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+time="2026-12-08T22:59:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m08.0s), 022/050 VUs, 803 complete and 0 interrupted iterations
+carga   [  79% ] 022/050 VUs  6m08.0s/7m48s  1.77 iters/s
+time="2026-12-08T22:59:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:47598->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:26Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m09.0s), 020/050 VUs, 807 complete and 0 interrupted iterations
+carga   [  79% ] 020/050 VUs  6m09.0s/7m48s  1.41 iters/s
+time="2026-12-08T22:59:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:55034->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m10.0s), 017/050 VUs, 811 complete and 0 interrupted iterations
+carga   [  79% ] 017/050 VUs  6m10.0s/7m48s  1.19 iters/s
+time="2026-12-08T22:59:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:47630->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:28Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m11.0s), 014/050 VUs, 815 complete and 0 interrupted iterations
+carga   [  79% ] 014/050 VUs  6m11.0s/7m48s  0.92 iters/s
+time="2026-12-08T22:59:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:47632->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:29Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m12.0s), 012/050 VUs, 818 complete and 0 interrupted iterations
+carga   [  79% ] 012/050 VUs  6m12.0s/7m48s  0.63 iters/s
+time="2026-12-08T22:59:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:55138->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:30Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m13.0s), 009/050 VUs, 821 complete and 0 interrupted iterations
+carga   [  80% ] 009/050 VUs  6m13.0s/7m48s  0.63 iters/s
+time="2026-12-08T22:59:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:47616->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:31Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m14.0s), 007/050 VUs, 824 complete and 0 interrupted iterations
+carga   [  80% ] 007/050 VUs  6m14.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:32Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:47650->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m15.0s), 006/050 VUs, 826 complete and 0 interrupted iterations
+carga   [  80% ] 006/050 VUs  6m15.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:47636->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:33Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m16.0s), 003/050 VUs, 829 complete and 0 interrupted iterations
+carga   [  80% ] 003/050 VUs  6m16.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:34Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m17.0s), 003/050 VUs, 830 complete and 0 interrupted iterations
+carga   [  81% ] 003/050 VUs  6m17.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:35Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m18.0s), 002/050 VUs, 831 complete and 0 interrupted iterations
+carga   [  81% ] 002/050 VUs  6m18.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:36Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m19.0s), 002/050 VUs, 832 complete and 0 interrupted iterations
+carga   [  81% ] 002/050 VUs  6m19.0s/7m48s  0.60 iters/s
+
+running (6m20.0s), 003/050 VUs, 832 complete and 0 interrupted iterations
+carga   [  81% ] 003/050 VUs  6m20.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:38Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:52978->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m21.0s), 002/050 VUs, 833 complete and 0 interrupted iterations
+carga   [  81% ] 002/050 VUs  6m21.0s/7m48s  0.60 iters/s
+
+running (6m22.0s), 003/050 VUs, 833 complete and 0 interrupted iterations
+carga   [  82% ] 003/050 VUs  6m22.0s/7m48s  0.60 iters/s
+
+running (6m23.0s), 003/050 VUs, 833 complete and 0 interrupted iterations
+carga   [  82% ] 003/050 VUs  6m23.0s/7m48s  0.60 iters/s
+
+running (6m24.0s), 004/050 VUs, 833 complete and 0 interrupted iterations
+carga   [  82% ] 004/050 VUs  6m24.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:42Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53004->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m25.0s), 004/050 VUs, 834 complete and 0 interrupted iterations
+carga   [  82% ] 004/050 VUs  6m25.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:43Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53010->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m26.0s), 003/050 VUs, 835 complete and 0 interrupted iterations
+carga   [  82% ] 003/050 VUs  6m26.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53020->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T22:59:44Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m27.0s), 002/050 VUs, 837 complete and 0 interrupted iterations
+carga   [  83% ] 002/050 VUs  6m27.0s/7m48s  0.60 iters/s
+
+running (6m28.0s), 002/050 VUs, 837 complete and 0 interrupted iterations
+carga   [  83% ] 002/050 VUs  6m28.0s/7m48s  0.60 iters/s
+
+running (6m29.0s), 003/050 VUs, 837 complete and 0 interrupted iterations
+carga   [  83% ] 003/050 VUs  6m29.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T22:59:47Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+
+running (6m30.0s), 002/050 VUs, 839 complete and 0 interrupted iterations
+carga   [  83% ] 002/050 VUs  6m30.0s/7m48s  0.60 iters/s
+
+running (6m31.0s), 002/050 VUs, 839 complete and 0 interrupted iterations
+carga   [  84% ] 002/050 VUs  6m31.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:49Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:37444->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m32.0s), 002/050 VUs, 840 complete and 0 interrupted iterations
+carga   [  84% ] 002/050 VUs  6m32.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:50Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:37456->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m33.0s), 001/050 VUs, 841 complete and 0 interrupted iterations
+carga   [  84% ] 001/050 VUs  6m33.0s/7m48s  0.60 iters/s
+
+running (6m34.0s), 002/050 VUs, 841 complete and 0 interrupted iterations
+carga   [  84% ] 002/050 VUs  6m34.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:52Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m35.0s), 002/050 VUs, 842 complete and 0 interrupted iterations
+carga   [  84% ] 002/050 VUs  6m35.0s/7m48s  0.60 iters/s
+
+running (6m36.0s), 002/050 VUs, 842 complete and 0 interrupted iterations
+carga   [  85% ] 002/050 VUs  6m36.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:54Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:37466->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m37.0s), 002/050 VUs, 843 complete and 0 interrupted iterations
+carga   [  85% ] 002/050 VUs  6m37.0s/7m48s  0.60 iters/s
+
+running (6m38.0s), 002/050 VUs, 843 complete and 0 interrupted iterations
+carga   [  85% ] 002/050 VUs  6m38.0s/7m48s  0.60 iters/s
+
+running (6m39.0s), 003/050 VUs, 843 complete and 0 interrupted iterations
+carga   [  85% ] 003/050 VUs  6m39.0s/7m48s  0.60 iters/s
+
+running (6m40.0s), 004/050 VUs, 843 complete and 0 interrupted iterations
+carga   [  85% ] 004/050 VUs  6m40.0s/7m48s  0.60 iters/s
+
+running (6m41.0s), 004/050 VUs, 843 complete and 0 interrupted iterations
+carga   [  86% ] 004/050 VUs  6m41.0s/7m48s  0.60 iters/s
+time="2026-12-08T22:59:59Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42380->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m42.0s), 004/050 VUs, 844 complete and 0 interrupted iterations
+carga   [  86% ] 004/050 VUs  6m42.0s/7m48s  0.60 iters/s
+
+running (6m43.0s), 004/050 VUs, 844 complete and 0 interrupted iterations
+carga   [  86% ] 004/050 VUs  6m43.0s/7m48s  0.60 iters/s
+
+running (6m44.0s), 005/050 VUs, 844 complete and 0 interrupted iterations
+carga   [  86% ] 005/050 VUs  6m44.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42426->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T23:00:02Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m45.0s), 004/050 VUs, 846 complete and 0 interrupted iterations
+carga   [  87% ] 004/050 VUs  6m45.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:03Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42410->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m46.0s), 003/050 VUs, 847 complete and 0 interrupted iterations
+carga   [  87% ] 003/050 VUs  6m46.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+time="2026-12-08T23:00:04Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42444->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m47.0s), 002/050 VUs, 849 complete and 0 interrupted iterations
+carga   [  87% ] 002/050 VUs  6m47.0s/7m48s  0.60 iters/s
+
+running (6m48.0s), 002/050 VUs, 849 complete and 0 interrupted iterations
+carga   [  87% ] 002/050 VUs  6m48.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:06Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42428->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m49.0s), 002/050 VUs, 850 complete and 0 interrupted iterations
+carga   [  87% ] 002/050 VUs  6m49.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:39054->127.0.0.1:30002: read: connection reset by peer"
+time="2026-12-08T23:00:07Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": request timeout"
+
+running (6m50.0s), 001/050 VUs, 852 complete and 0 interrupted iterations
+carga   [  88% ] 001/050 VUs  6m50.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:08Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:39056->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m51.0s), 000/050 VUs, 853 complete and 0 interrupted iterations
+carga   [  88% ] 000/050 VUs  6m51.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:09Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+
+running (6m52.0s), 000/050 VUs, 854 complete and 0 interrupted iterations
+carga   [  88% ] 000/050 VUs  6m52.0s/7m48s  0.60 iters/s
+
+running (6m53.0s), 000/050 VUs, 854 complete and 0 interrupted iterations
+carga   [  88% ] 000/050 VUs  6m53.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:10Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:39070->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m54.0s), 000/050 VUs, 855 complete and 0 interrupted iterations
+carga   [  88% ] 000/050 VUs  6m54.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:12Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+
+running (6m55.0s), 000/050 VUs, 856 complete and 0 interrupted iterations
+carga   [  89% ] 000/050 VUs  6m55.0s/7m48s  0.60 iters/s
+
+running (6m56.0s), 000/050 VUs, 856 complete and 0 interrupted iterations
+carga   [  89% ] 000/050 VUs  6m56.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:14Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:39092->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m57.0s), 000/050 VUs, 857 complete and 0 interrupted iterations
+carga   [  89% ] 000/050 VUs  6m57.0s/7m48s  0.60 iters/s
+
+running (6m58.0s), 000/050 VUs, 857 complete and 0 interrupted iterations
+carga   [  89% ] 000/050 VUs  6m58.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:15Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53522->127.0.0.1:30002: read: connection reset by peer"
+
+running (6m59.0s), 000/050 VUs, 858 complete and 0 interrupted iterations
+carga   [  90% ] 000/050 VUs  6m59.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:17Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": EOF"
+
+running (7m00.0s), 000/050 VUs, 859 complete and 0 interrupted iterations
+carga   [  90% ] 000/050 VUs  7m00.0s/7m48s  0.60 iters/s
+
+running (7m01.0s), 000/050 VUs, 859 complete and 0 interrupted iterations
+carga   [  90% ] 000/050 VUs  7m01.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:19Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53530->127.0.0.1:30002: read: connection reset by peer"
+
+running (7m02.0s), 000/050 VUs, 860 complete and 0 interrupted iterations
+carga   [  90% ] 000/050 VUs  7m02.0s/7m48s  0.60 iters/s
+
+running (7m03.0s), 000/050 VUs, 860 complete and 0 interrupted iterations
+carga   [  90% ] 000/050 VUs  7m03.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:20Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53534->127.0.0.1:30002: read: connection reset by peer"
+
+running (7m04.0s), 000/050 VUs, 861 complete and 0 interrupted iterations
+carga   [  91% ] 000/050 VUs  7m04.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:22Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53544->127.0.0.1:30002: read: connection reset by peer"
+
+running (7m05.0s), 000/050 VUs, 862 complete and 0 interrupted iterations
+carga   [  91% ] 000/050 VUs  7m05.0s/7m48s  0.60 iters/s
+
+running (7m06.0s), 000/050 VUs, 862 complete and 0 interrupted iterations
+carga   [  91% ] 000/050 VUs  7m06.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:24Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:53556->127.0.0.1:30002: read: connection reset by peer"
+
+running (7m07.0s), 000/050 VUs, 863 complete and 0 interrupted iterations
+carga   [  91% ] 000/050 VUs  7m07.0s/7m48s  0.60 iters/s
+
+running (7m08.0s), 000/050 VUs, 863 complete and 0 interrupted iterations
+carga   [  91% ] 000/050 VUs  7m08.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:25Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42390->127.0.0.1:30002: read: connection reset by peer"
+
+running (7m09.0s), 000/050 VUs, 864 complete and 0 interrupted iterations
+carga   [  92% ] 000/050 VUs  7m09.0s/7m48s  0.60 iters/s
+time="2026-12-08T23:00:27Z" level=warning msg="Request Failed" error="Get \"http://localhost:30002/cache/scan?dataset_mb=256&passes=1&mode=read&seed=42\": read tcp 127.0.0.1:42398->127.0.0.1:30002: read: connection reset by peer"
+
+running (7m10.0s), 000/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  92% ] 000/050 VUs  7m10.0s/7m48s  0.60 iters/s
+
+running (7m11.0s), 000/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  92% ] 000/050 VUs  7m11.0s/7m48s  0.60 iters/s
+
+running (7m12.0s), 001/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  92% ] 001/050 VUs  7m12.0s/7m48s  0.60 iters/s
+
+running (7m13.0s), 001/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  93% ] 001/050 VUs  7m13.0s/7m48s  0.60 iters/s
+
+running (7m14.0s), 002/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  93% ] 002/050 VUs  7m14.0s/7m48s  0.60 iters/s
+
+running (7m15.0s), 003/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  93% ] 003/050 VUs  7m15.0s/7m48s  0.60 iters/s
+
+running (7m16.0s), 003/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  93% ] 003/050 VUs  7m16.0s/7m48s  0.60 iters/s
+
+running (7m17.0s), 004/050 VUs, 865 complete and 0 interrupted iterations
+carga   [  93% ] 004/050 VUs  7m17.0s/7m48s  0.60 iters/s
+
+running (7m18.0s), 003/050 VUs, 866 complete and 0 interrupted iterations
+carga   [  94% ] 003/050 VUs  7m18.0s/7m48s  0.60 iters/s
+
+running (7m19.0s), 003/050 VUs, 867 complete and 0 interrupted iterations
+carga   [  94% ] 003/050 VUs  7m19.0s/7m48s  0.60 iters/s
+
+running (7m20.0s), 002/050 VUs, 869 complete and 0 interrupted iterations
+carga   [  94% ] 002/050 VUs  7m20.0s/7m48s  0.60 iters/s
+
+running (7m21.0s), 000/050 VUs, 871 complete and 0 interrupted iterations
+carga   [  94% ] 000/050 VUs  7m21.0s/7m48s  0.60 iters/s
+
+running (7m22.0s), 000/050 VUs, 872 complete and 0 interrupted iterations
+carga   [  94% ] 000/050 VUs  7m22.0s/7m48s  0.60 iters/s
+
+running (7m23.0s), 000/050 VUs, 872 complete and 0 interrupted iterations
+carga   [  95% ] 000/050 VUs  7m23.0s/7m48s  0.60 iters/s
+
+running (7m24.0s), 000/050 VUs, 873 complete and 0 interrupted iterations
+carga   [  95% ] 000/050 VUs  7m24.0s/7m48s  0.60 iters/s
+
+running (7m25.0s), 001/050 VUs, 873 complete and 0 interrupted iterations
+carga   [  95% ] 001/050 VUs  7m25.0s/7m48s  0.60 iters/s
+
+running (7m26.0s), 000/050 VUs, 874 complete and 0 interrupted iterations
+carga   [  95% ] 000/050 VUs  7m26.0s/7m48s  0.60 iters/s
+
+running (7m27.0s), 000/050 VUs, 875 complete and 0 interrupted iterations
+carga   [  96% ] 000/050 VUs  7m27.0s/7m48s  0.60 iters/s
+
+running (7m28.0s), 000/050 VUs, 875 complete and 0 interrupted iterations
+carga   [  96% ] 000/050 VUs  7m28.0s/7m48s  0.60 iters/s
+
+running (7m29.0s), 000/050 VUs, 876 complete and 0 interrupted iterations
+carga   [  96% ] 000/050 VUs  7m29.0s/7m48s  0.60 iters/s
+
+running (7m30.0s), 000/050 VUs, 877 complete and 0 interrupted iterations
+carga   [  96% ] 000/050 VUs  7m30.0s/7m48s  0.60 iters/s
+
+running (7m31.0s), 000/050 VUs, 877 complete and 0 interrupted iterations
+carga   [  96% ] 000/050 VUs  7m31.0s/7m48s  0.60 iters/s
+
+running (7m32.0s), 000/050 VUs, 878 complete and 0 interrupted iterations
+carga   [  97% ] 000/050 VUs  7m32.0s/7m48s  0.60 iters/s
+
+running (7m33.0s), 000/050 VUs, 878 complete and 0 interrupted iterations
+carga   [  97% ] 000/050 VUs  7m33.0s/7m48s  0.60 iters/s
+
+running (7m34.0s), 000/050 VUs, 879 complete and 0 interrupted iterations
+carga   [  97% ] 000/050 VUs  7m34.0s/7m48s  0.60 iters/s
+
+running (7m35.0s), 000/050 VUs, 880 complete and 0 interrupted iterations
+carga   [  97% ] 000/050 VUs  7m35.0s/7m48s  0.60 iters/s
+
+running (7m36.0s), 000/050 VUs, 880 complete and 0 interrupted iterations
+carga   [  97% ] 000/050 VUs  7m36.0s/7m48s  0.60 iters/s
+
+running (7m37.0s), 000/050 VUs, 881 complete and 0 interrupted iterations
+carga   [  98% ] 000/050 VUs  7m37.0s/7m48s  0.60 iters/s
+
+running (7m38.0s), 000/050 VUs, 881 complete and 0 interrupted iterations
+carga   [  98% ] 000/050 VUs  7m38.0s/7m48s  0.60 iters/s
+
+running (7m39.0s), 000/050 VUs, 882 complete and 0 interrupted iterations
+carga   [  98% ] 000/050 VUs  7m39.0s/7m48s  0.60 iters/s
+
+running (7m40.0s), 000/050 VUs, 883 complete and 0 interrupted iterations
+carga   [  98% ] 000/050 VUs  7m40.0s/7m48s  0.60 iters/s
+
+running (7m41.0s), 000/050 VUs, 883 complete and 0 interrupted iterations
+carga   [  98% ] 000/050 VUs  7m41.0s/7m48s  0.60 iters/s
+
+running (7m42.0s), 000/050 VUs, 884 complete and 0 interrupted iterations
+carga   [  99% ] 000/050 VUs  7m42.0s/7m48s  0.60 iters/s
+
+running (7m43.0s), 000/050 VUs, 884 complete and 0 interrupted iterations
+carga   [  99% ] 000/050 VUs  7m43.0s/7m48s  0.60 iters/s
+
+running (7m44.0s), 000/050 VUs, 885 complete and 0 interrupted iterations
+carga   [  99% ] 000/050 VUs  7m44.0s/7m48s  0.60 iters/s
+
+running (7m45.0s), 001/050 VUs, 885 complete and 0 interrupted iterations
+carga   [  99% ] 001/050 VUs  7m45.0s/7m48s  0.60 iters/s
+
+running (7m46.0s), 000/050 VUs, 886 complete and 0 interrupted iterations
+carga   [ 100% ] 000/050 VUs  7m46.0s/7m48s  0.60 iters/s
+
+running (7m47.0s), 000/050 VUs, 887 complete and 0 interrupted iterations
+carga   [ 100% ] 000/050 VUs  7m47.0s/7m48s  0.60 iters/s
+
+running (7m48.0s), 000/050 VUs, 887 complete and 0 interrupted iterations
+carga   [ 100% ] 000/050 VUs  7m48.0s/7m48s  0.60 iters/s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 887    1.895294/s
+    checks_succeeded...: 39.00% 346 out of 887
+    checks_failed......: 60.99% 541 out of 887
+
+    ✗ scan 2xx
+      ↳  39% — ✓ 346 / ✗ 541
+
+    HTTP
+    http_req_duration..............: avg=5.25s   min=0s     med=7.5s     p(90)=10s      p(95)=10s      p(99)=10s   max=10s  
+      { expected_response:true }...: avg=508.8ms min=257ms  med=288.75ms p(90)=316.09ms p(95)=971.87ms p(99)=6.88s max=9.39s
+    http_req_failed................: 60.99% 541 out of 887
+    http_reqs......................: 887    1.895294/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.25s   min=1.21ms med=7.51s    p(90)=10s      p(95)=10s      p(99)=10s   max=10s  
+    iterations.....................: 887    1.895294/s
+    vus............................: 0      min=0          max=40
+    vus_max........................: 50     min=50         max=50
+
+    NETWORK
+    data_received..................: 105 kB 225 B/s
+    data_sent......................: 107 kB 229 B/s
+
+
+
+
+running (7m48.0s), 000/050 VUs, 887 complete and 0 interrupted iterations
+carga ✓ [ 100% ] 000/050 VUs  7m48s  0.60 iters/s
+>>> [5/5] Encerrando a coleta e salvando eventos
+verticalpodautoscaler.autoscaling.k8s.io "memory-service-v2" deleted from poi namespace
+>>> Concluido: /home/ubuntu/poi-atividade5.1/resultados/memory/v2
+total 136
+drwxrwxr-x 2 ubuntu ubuntu  4096 Dec  8 23:01 .
+drwxrwxr-x 5 ubuntu ubuntu  4096 Dec  8 22:51 ..
+-rw-rw-r-- 1 ubuntu ubuntu  1411 Dec  8 23:01 autoscaler.txt
+-rw-rw-r-- 1 ubuntu ubuntu  8198 Dec  8 23:01 cluster.csv
+-rw-rw-r-- 1 ubuntu ubuntu 26980 Dec  8 23:01 eventos.txt
+-rw-r--r-- 1 ubuntu ubuntu  3751 Dec  8 23:01 k6-resumo.json
+-rw-r--r-- 1 ubuntu ubuntu 71456 Dec  8 23:01 k6.csv.gz
+-rw-rw-r-- 1 ubuntu ubuntu   195 Dec  8 23:01 meta.json

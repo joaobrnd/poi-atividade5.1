@@ -1,0 +1,50 @@
+ts,pods,pods_prontos,cpu_uso_m,mem_uso_mi,cpu_req_m,mem_req_mi,cpu_req_pod_m,mem_req_pod_mi,cpu_lim_pod_m,mem_lim_pod_mi,hpa_desejadas,hpa_cpu_pct,hpa_mem_pct,vpa_cpu_alvo_m,vpa_mem_alvo_mi,vpa_cpu_min_m,vpa_cpu_max_m,vpa_mem_min_mi,vpa_mem_max_mi,reinicios,nomes_pods
+1796768626.4,1,1,48.5,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768636.4,1,1,48.5,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768646.5,1,1,48.5,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768656.5,1,1,2.7,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,1,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768666.6,1,1,2.7,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,1,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768676.7,1,1,2.7,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,1,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768686.7,1,1,2.7,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,1,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768696.7,1,1,2.7,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,1,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768706.7,1,1,2.7,42.5,250.0,512.0,250.0,512.0,1000.0,1536.0,1,1,8,,,,,,,0,memory-service-84447f95d-qmggn
+1796768717.2,2,1,152.7,299.1,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,61,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768727.8,2,2,152.7,299.1,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,61,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768737.8,2,2,152.7,299.1,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,61,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768748.3,2,2,152.7,299.1,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,61,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768758.8,2,2,152.7,299.1,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,61,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768768.8,2,2,323.6,598.3,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,61,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768778.8,2,2,323.6,598.3,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,63,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768788.9,2,2,323.6,598.3,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,63,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768799.0,2,2,323.6,598.3,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,63,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768809.0,2,2,323.6,598.3,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,63,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768819.0,2,2,323.6,598.3,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,63,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768829.1,2,2,536.1,598.4,500.0,1024.0,250.0,512.0,1000.0,1536.0,2,63,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn
+1796768839.1,3,2,536.1,598.4,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,107,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768849.2,3,3,536.1,598.4,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,107,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768859.2,3,3,536.1,598.4,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,107,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768869.3,3,3,536.1,598.4,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,107,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768879.2,3,3,536.1,598.4,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,107,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768889.8,3,3,769.6,897.8,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,107,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768899.8,3,3,769.6,897.8,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,113,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768909.9,3,3,769.6,897.8,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,113,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768919.9,3,3,769.6,897.8,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,113,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768929.9,3,3,769.6,897.8,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,113,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768940.0,3,3,769.6,897.8,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,113,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768950.0,3,3,1165.5,898.0,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,113,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768960.1,3,3,1165.5,898.0,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,155,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768970.0,3,3,1165.5,898.0,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,155,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768980.6,3,3,1165.5,898.0,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,155,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796768990.6,3,3,1165.5,898.0,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,155,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769000.6,3,3,1165.5,898.0,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,155,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769011.2,3,3,1212.1,898.2,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,155,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769021.3,3,3,1212.1,898.2,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,161,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769031.3,3,3,1212.1,898.2,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,161,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769041.4,3,3,1212.1,898.2,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,161,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769051.4,3,3,1212.1,898.2,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,161,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769061.4,3,3,1212.1,898.2,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,161,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769071.5,3,3,297.8,898.1,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,40,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769081.5,3,3,297.8,898.1,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,40,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769091.5,3,3,297.8,898.1,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,40,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769101.5,3,3,297.8,898.1,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,40,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf
+1796769111.6,3,3,297.8,898.1,750.0,1536.0,250.0,512.0,1000.0,1536.0,3,40,58,,,,,,,0,memory-service-84447f95d-dxwqs memory-service-84447f95d-qmggn memory-service-84447f95d-rrvnf

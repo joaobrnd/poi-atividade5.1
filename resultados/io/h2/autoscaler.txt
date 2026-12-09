@@ -1,0 +1,38 @@
+Name:                                                     io-service-h2
+Namespace:                                                poi
+Labels:                                                   app=io-service
+                                                          politica=h2
+Annotations:                                              <none>
+CreationTimestamp:                                        Tue, 08 Dec 2026 22:33:09 +0000
+Reference:                                                StatefulSet/io-service
+Metrics:                                                  ( current / target )
+  resource cpu on pods  (as a percentage of request):     37% (93m) / 40%
+  resource memory on pods  (as a percentage of request):  26% (70744Ki) / 70%
+Min replicas:                                             1
+Max replicas:                                             3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+      - Type: Pods     Value: 4    Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 50  Period: 30 seconds
+StatefulSet pods:      3 current / 3 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+  ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
+Events:
+  Type     Reason                   Age                    From                       Message
+  ----     ------                   ----                   ----                       -------
+  Warning  FailedGetResourceMetric  7m45s (x4 over 8m30s)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Normal   SuccessfulRescale        6m29s                  horizontal-pod-autoscaler  New size: 2; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale        5m29s                  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target

@@ -1,0 +1,143 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                   MESSAGE
+36m         Normal    Scheduled                      pod/cpu-service-5879c769c5-jtbhb         Successfully assigned poi/cpu-service-5879c769c5-jtbhb to minikube
+36m         Normal    SuccessfulCreate               replicaset/cpu-service-5879c769c5        Created pod: cpu-service-5879c769c5-jtbhb
+36m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled up replica set cpu-service-5879c769c5 from 0 to 1
+36m         Normal    Started                        pod/cpu-service-5879c769c5-jtbhb         Container started
+36m         Normal    Created                        pod/cpu-service-5879c769c5-jtbhb         Container created
+36m         Normal    Pulled                         pod/cpu-service-5879c769c5-jtbhb         Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+36m         Normal    Scheduled                      pod/cpu-service-5879c769c5-bfmf6         Successfully assigned poi/cpu-service-5879c769c5-bfmf6 to minikube
+36m         Normal    SuccessfulDelete               replicaset/cpu-service-5496c4f49f        Deleted pod: cpu-service-5496c4f49f-lx24v
+36m         Normal    Killing                        pod/cpu-service-5496c4f49f-lx24v         Stopping container cpu-service
+36m         Normal    SuccessfulCreate               replicaset/cpu-service-5879c769c5        Created pod: cpu-service-5879c769c5-bfmf6
+36m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled down replica set cpu-service-5496c4f49f from 2 to 1
+36m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled up replica set cpu-service-5879c769c5 from 1 to 2
+36m         Normal    Started                        pod/cpu-service-5879c769c5-bfmf6         Container started
+36m         Normal    Created                        pod/cpu-service-5879c769c5-bfmf6         Container created
+36m         Normal    Pulled                         pod/cpu-service-5879c769c5-bfmf6         Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+36m         Normal    Killing                        pod/cpu-service-5496c4f49f-hcwzd         Stopping container cpu-service
+36m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled down replica set cpu-service-5496c4f49f from 1 to 0
+36m         Normal    SuccessfulDelete               replicaset/cpu-service-5496c4f49f        Deleted pod: cpu-service-5496c4f49f-hcwzd
+34m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled up replica set cpu-service-d8cfb58b8 from 0 to 1
+34m         Normal    SuccessfulCreate               replicaset/cpu-service-d8cfb58b8         Created pod: cpu-service-d8cfb58b8-75tks
+34m         Normal    Scheduled                      pod/cpu-service-d8cfb58b8-75tks          Successfully assigned poi/cpu-service-d8cfb58b8-75tks to minikube
+34m         Normal    Pulled                         pod/cpu-service-d8cfb58b8-75tks          Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+34m         Normal    Created                        pod/cpu-service-d8cfb58b8-75tks          Container created
+34m         Normal    Started                        pod/cpu-service-d8cfb58b8-75tks          Container started
+34m         Normal    SuccessfulCreate               replicaset/cpu-service-d8cfb58b8         Created pod: cpu-service-d8cfb58b8-2wbv9
+34m         Normal    SuccessfulDelete               replicaset/cpu-service-5879c769c5        Deleted pod: cpu-service-5879c769c5-bfmf6
+34m         Normal    Pulled                         pod/cpu-service-d8cfb58b8-2wbv9          Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+34m         Normal    Created                        pod/cpu-service-d8cfb58b8-2wbv9          Container created
+34m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled down replica set cpu-service-5879c769c5 from 2 to 1
+34m         Normal    Scheduled                      pod/cpu-service-d8cfb58b8-2wbv9          Successfully assigned poi/cpu-service-d8cfb58b8-2wbv9 to minikube
+34m         Normal    Killing                        pod/cpu-service-5879c769c5-bfmf6         Stopping container cpu-service
+34m         Normal    Started                        pod/cpu-service-d8cfb58b8-2wbv9          Container started
+34m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled down replica set cpu-service-5879c769c5 from 1 to 0
+34m         Normal    SuccessfulDelete               replicaset/cpu-service-5879c769c5        Deleted pod: cpu-service-5879c769c5-jtbhb
+34m         Normal    Killing                        pod/cpu-service-5879c769c5-jtbhb         Stopping container cpu-service
+32m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/cpu-service-h2   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+32m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/cpu-service-h2   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+32m         Normal    SuccessfulRescale              horizontalpodautoscaler/cpu-service-h2   New size: 1; reason: All metrics below target
+32m         Normal    Killing                        pod/cpu-service-d8cfb58b8-2wbv9          Stopping container cpu-service
+32m         Normal    SuccessfulDelete               replicaset/cpu-service-d8cfb58b8         Deleted pod: cpu-service-d8cfb58b8-2wbv9
+32m         Normal    Scheduled                      pod/cpu-service-d8cfb58b8-crkz9          Successfully assigned poi/cpu-service-d8cfb58b8-crkz9 to minikube
+32m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled up replica set cpu-service-d8cfb58b8 from 1 to 2
+32m         Normal    SuccessfulCreate               replicaset/cpu-service-d8cfb58b8         Created pod: cpu-service-d8cfb58b8-crkz9
+32m         Normal    SuccessfulCreate               replicaset/cpu-service-86f44d8788        Created pod: cpu-service-86f44d8788-zzd5r
+32m         Normal    Created                        pod/cpu-service-d8cfb58b8-crkz9          Container created
+32m         Normal    Pulled                         pod/cpu-service-86f44d8788-zzd5r         Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+32m         Normal    Created                        pod/cpu-service-86f44d8788-zzd5r         Container created
+32m         Normal    Started                        pod/cpu-service-86f44d8788-zzd5r         Container started
+32m         Normal    Scheduled                      pod/cpu-service-86f44d8788-zzd5r         Successfully assigned poi/cpu-service-86f44d8788-zzd5r to minikube
+32m         Normal    Started                        pod/cpu-service-d8cfb58b8-crkz9          Container started
+32m         Normal    Pulled                         pod/cpu-service-d8cfb58b8-crkz9          Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+32m         Normal    SuccessfulCreate               replicaset/cpu-service-86f44d8788        Created pod: cpu-service-86f44d8788-5f2ws
+32m         Normal    SuccessfulDelete               replicaset/cpu-service-d8cfb58b8         Deleted pod: cpu-service-d8cfb58b8-crkz9
+32m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled down replica set cpu-service-d8cfb58b8 from 2 to 1
+32m         Normal    Killing                        pod/cpu-service-d8cfb58b8-crkz9          Stopping container cpu-service
+32m         Normal    Scheduled                      pod/cpu-service-86f44d8788-5f2ws         Successfully assigned poi/cpu-service-86f44d8788-5f2ws to minikube
+31m         Normal    Killing                        pod/cpu-service-d8cfb58b8-75tks          Stopping container cpu-service
+31m         Normal    SuccessfulDelete               replicaset/cpu-service-d8cfb58b8         Deleted pod: cpu-service-d8cfb58b8-75tks
+29m         Normal    Killing                        pod/cpu-service-86f44d8788-zzd5r         Stopping container cpu-service
+29m         Normal    SuccessfulRescale              horizontalpodautoscaler/cpu-service-h2   New size: 1; reason: All metrics below target
+29m         Normal    SuccessfulDelete               replicaset/cpu-service-86f44d8788        Deleted pod: cpu-service-86f44d8788-zzd5r
+29m         Warning   Unhealthy                      pod/cpu-service-86f44d8788-5f2ws         Readiness probe failed: Get "http://10.244.0.17:8001/health": read tcp 10.244.0.1:39044->10.244.0.17:8001: read: connection reset by peer
+28m         Warning   Unhealthy                      pod/cpu-service-86f44d8788-5f2ws         Readiness probe failed: Get "http://10.244.0.17:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+28m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/cpu-service-h2   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+28m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/cpu-service-h2   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+28m         Normal    Killing                        pod/cpu-service-86f44d8788-5f2ws         Container cpu-service failed liveness probe, will be restarted
+28m         Warning   Unhealthy                      pod/cpu-service-86f44d8788-5f2ws         Liveness probe failed: Get "http://10.244.0.17:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+28m         Warning   Unhealthy                      pod/cpu-service-86f44d8788-5f2ws         Readiness probe failed: Get "http://10.244.0.17:8001/health": read tcp 10.244.0.1:41818->10.244.0.17:8001: read: connection reset by peer
+28m         Normal    Created                        pod/cpu-service-86f44d8788-5f2ws         Container created
+28m         Normal    Pulled                         pod/cpu-service-86f44d8788-5f2ws         Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+28m         Normal    Started                        pod/cpu-service-86f44d8788-5f2ws         Container started
+25m         Normal    Pulled                         pod/cpu-service-86f44d8788-xbt7t         Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+25m         Normal    Scheduled                      pod/cpu-service-86f44d8788-xbt7t         Successfully assigned poi/cpu-service-86f44d8788-xbt7t to minikube
+25m         Normal    ScalingReplicaSet              deployment/memory-service                Scaled down replica set memory-service-85c9884478 from 1 to 0
+25m         Normal    Killing                        pod/io-service-0                         Stopping container io-service
+25m         Normal    SuccessfulDelete               statefulset/io-service                   Delete Pod io-service-0 in StatefulSet io-service successful
+25m         Normal    Created                        pod/cpu-service-86f44d8788-xbt7t         Container created
+25m         Normal    SuccessfulDelete               replicaset/memory-service-85c9884478     Deleted pod: memory-service-85c9884478-jzrx5
+25m         Normal    Scheduled                      pod/cpu-service-dd4bbbf7f-xg6h6          Successfully assigned poi/cpu-service-dd4bbbf7f-xg6h6 to minikube
+25m         Normal    ScalingReplicaSet              deployment/memory-service                Scaled up replica set memory-service-789b9774c7 from 0 to 1
+25m         Normal    Scheduled                      pod/memory-service-789b9774c7-pgvrm      Successfully assigned poi/memory-service-789b9774c7-pgvrm to minikube
+25m         Normal    SuccessfulCreate               replicaset/memory-service-789b9774c7     Created pod: memory-service-789b9774c7-pgvrm
+25m         Normal    Killing                        pod/memory-service-85c9884478-jzrx5      Stopping container memory-service
+25m         Normal    SuccessfulCreate               replicaset/cpu-service-dd4bbbf7f         Created pod: cpu-service-dd4bbbf7f-xg6h6
+25m         Normal    SuccessfulCreate               replicaset/cpu-service-86f44d8788        Created pod: cpu-service-86f44d8788-xbt7t
+25m         Normal    Created                        pod/cpu-service-dd4bbbf7f-xg6h6          Container created
+25m         Normal    Pulled                         pod/cpu-service-dd4bbbf7f-xg6h6          Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+25m         Normal    Started                        pod/cpu-service-dd4bbbf7f-xg6h6          Container started
+25m         Normal    Pulled                         pod/memory-service-789b9774c7-pgvrm      Container image "stefaneguedes/poi-memory-service:1.0.0" already present on machine and can be accessed by the pod
+25m         Normal    Scheduled                      pod/io-service-0                         Successfully assigned poi/io-service-0 to minikube
+25m         Normal    SuccessfulCreate               statefulset/io-service                   Create Pod io-service-0 in StatefulSet io-service successful
+25m         Normal    Created                        pod/memory-service-789b9774c7-pgvrm      Container created
+25m         Normal    Started                        pod/memory-service-789b9774c7-pgvrm      Container started
+25m         Normal    Started                        pod/cpu-service-86f44d8788-xbt7t         Container started
+25m         Normal    Started                        pod/io-service-0                         Container started
+25m         Normal    Pulled                         pod/io-service-0                         Container image "stefaneguedes/poi-io-service:1.0.0" already present on machine and can be accessed by the pod
+25m         Normal    Created                        pod/io-service-0                         Container created
+25m         Normal    ScalingReplicaSet              deployment/cpu-service                   Scaled down replica set cpu-service-86f44d8788 from 2 to 1
+25m         Normal    SuccessfulCreate               replicaset/cpu-service-dd4bbbf7f         Created pod: cpu-service-dd4bbbf7f-cl2n2
+25m         Normal    Killing                        pod/cpu-service-86f44d8788-xbt7t         Stopping container cpu-service
+25m         Normal    SuccessfulDelete               replicaset/cpu-service-86f44d8788        Deleted pod: cpu-service-86f44d8788-xbt7t
+25m         Normal    Scheduled                      pod/cpu-service-dd4bbbf7f-cl2n2          Successfully assigned poi/cpu-service-dd4bbbf7f-cl2n2 to minikube
+24m         Normal    Pulled                         pod/cpu-service-dd4bbbf7f-cl2n2          Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/cpu-service-dd4bbbf7f-cl2n2          Container created
+24m         Normal    Started                        pod/cpu-service-dd4bbbf7f-cl2n2          Container started
+24m         Normal    SuccessfulDelete               replicaset/cpu-service-86f44d8788        Deleted pod: cpu-service-86f44d8788-5f2ws
+24m         Normal    Killing                        pod/cpu-service-86f44d8788-5f2ws         Stopping container cpu-service
+23m         Normal    SuccessfulCreate               replicaset/cpu-service-9d6677fcc         Created pod: cpu-service-9d6677fcc-99ddl
+23m         Normal    Scheduled                      pod/cpu-service-9d6677fcc-99ddl          Successfully assigned poi/cpu-service-9d6677fcc-99ddl to minikube
+23m         Normal    SuccessfulCreate               replicaset/cpu-service-9d6677fcc         Created pod: cpu-service-9d6677fcc-qz4bn
+23m         Normal    SuccessfulDelete               replicaset/cpu-service-dd4bbbf7f         Deleted pod: cpu-service-dd4bbbf7f-cl2n2
+23m         Normal    Killing                        pod/cpu-service-dd4bbbf7f-cl2n2          Stopping container cpu-service
+23m         Normal    Scheduled                      pod/cpu-service-9d6677fcc-qz4bn          Successfully assigned poi/cpu-service-9d6677fcc-qz4bn to minikube
+23m         Normal    ScalingReplicaSet              deployment/cpu-service                   (combined from similar events): Scaled down replica set cpu-service-dd4bbbf7f from 1 to 0
+23m         Normal    SuccessfulDelete               replicaset/cpu-service-dd4bbbf7f         Deleted pod: cpu-service-dd4bbbf7f-xg6h6
+23m         Normal    Killing                        pod/cpu-service-dd4bbbf7f-xg6h6          Stopping container cpu-service
+12m         Warning   Unhealthy                      pod/cpu-service-9d6677fcc-99ddl          Readiness probe failed: Get "http://10.244.0.23:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+12m         Warning   Unhealthy                      pod/cpu-service-9d6677fcc-99ddl          Liveness probe failed: Get "http://10.244.0.23:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+12m         Normal    Killing                        pod/cpu-service-9d6677fcc-99ddl          Container cpu-service failed liveness probe, will be restarted
+12m         Warning   Unhealthy                      pod/cpu-service-9d6677fcc-99ddl          Readiness probe failed: Get "http://10.244.0.23:8001/health": read tcp 10.244.0.1:50726->10.244.0.23:8001: read: connection reset by peer
+12m         Normal    Started                        pod/cpu-service-9d6677fcc-99ddl          Container started
+12m         Normal    Pulled                         pod/cpu-service-9d6677fcc-99ddl          Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+12m         Normal    Created                        pod/cpu-service-9d6677fcc-99ddl          Container created
+12m         Warning   Unhealthy                      pod/cpu-service-9d6677fcc-qz4bn          Liveness probe failed: Get "http://10.244.0.24:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+12m         Warning   Unhealthy                      pod/cpu-service-9d6677fcc-qz4bn          Readiness probe failed: Get "http://10.244.0.24:8001/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+11m         Normal    Killing                        pod/memory-service-789b9774c7-pgvrm      Stopping container memory-service
+11m         Normal    ScalingReplicaSet              deployment/memory-service                Scaled up replica set memory-service-5856bfb88b from 0 to 1
+11m         Normal    ScalingReplicaSet              deployment/memory-service                Scaled down replica set memory-service-789b9774c7 from 1 to 0
+11m         Normal    SuccessfulCreate               replicaset/memory-service-5856bfb88b     Created pod: memory-service-5856bfb88b-btkrq
+11m         Normal    Scheduled                      pod/memory-service-5856bfb88b-btkrq      Successfully assigned poi/memory-service-5856bfb88b-btkrq to minikube
+11m         Normal    SuccessfulDelete               replicaset/memory-service-789b9774c7     Deleted pod: memory-service-789b9774c7-pgvrm
+11m         Normal    Killing                        pod/cpu-service-9d6677fcc-qz4bn          Container cpu-service failed liveness probe, will be restarted
+11m         Normal    Started                        pod/cpu-service-9d6677fcc-qz4bn          Container started
+11m         Normal    Created                        pod/cpu-service-9d6677fcc-qz4bn          Container created
+11m         Normal    Pulled                         pod/cpu-service-9d6677fcc-qz4bn          Container image "stefaneguedes/poi-cpu-service:1.0.0" already present on machine and can be accessed by the pod
+5m49s       Warning   Unhealthy                      pod/memory-service-5856bfb88b-btkrq      Readiness probe failed: Get "http://10.244.0.25:8002/health": dial tcp 10.244.0.25:8002: connect: connection refused
+5m19s       Warning   Unhealthy                      pod/memory-service-5856bfb88b-btkrq      Liveness probe failed: Get "http://10.244.0.25:8002/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2m44s       Warning   Unhealthy                      pod/memory-service-5856bfb88b-btkrq      Readiness probe failed: Get "http://10.244.0.25:8002/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+59s         Normal    Killing                        pod/memory-service-5856bfb88b-btkrq      Container memory-service failed liveness probe, will be restarted
+29s         Normal    Created                        pod/memory-service-5856bfb88b-btkrq      Container created
+29s         Normal    Pulled                         pod/memory-service-5856bfb88b-btkrq      Container image "stefaneguedes/poi-memory-service:1.0.0" already present on machine and can be accessed by the pod
+29s         Normal    Started                        pod/memory-service-5856bfb88b-btkrq      Container started

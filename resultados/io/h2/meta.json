@@ -1,0 +1,3 @@
+{"app": "io", "politica": "h2", "perfil": "niveis", "escala": 0.4,
+ "rps_baixo": "9", "rps_medio": "27", "rps_alto": "65",
+ "inicio": 1796769219, "fim": 1796769689, "intervalo_coleta": 10}

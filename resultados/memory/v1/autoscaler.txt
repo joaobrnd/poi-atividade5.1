@@ -1,0 +1,55 @@
+Name:         memory-service-v1
+Namespace:    poi
+Labels:       app=memory-service
+              politica=v1
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-09T00:19:56Z
+  Generation:          1
+  Resource Version:    1026268
+  UID:                 4cd61597-616c-4a0b-949a-23ca53111ee1
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:  memory-service
+      Controlled Resources:
+        cpu
+        memory
+      Controlled Values:  RequestsAndLimits
+      Max Allowed:
+        Cpu:     1500m
+        Memory:  2Gi
+      Min Allowed:
+        Cpu:     100m
+        Memory:  512Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         memory-service
+  Update Policy:
+    Min Replicas:  1
+    Update Mode:   Recreate
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-09T00:20:35Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  memory-service
+      Lower Bound:
+        Cpu:     100m
+        Memory:  512Mi
+      Target:
+        Cpu:     716m
+        Memory:  512Mi
+      Uncapped Target:
+        Cpu:     716m
+        Memory:  380258472
+      Upper Bound:
+        Cpu:     1500m
+        Memory:  2Gi
+Events:          <none>

@@ -1,0 +1,50 @@
+ts,pods,pods_prontos,cpu_uso_m,mem_uso_mi,cpu_req_m,mem_req_mi,cpu_req_pod_m,mem_req_pod_mi,cpu_lim_pod_m,mem_lim_pod_mi,hpa_desejadas,hpa_cpu_pct,hpa_mem_pct,vpa_cpu_alvo_m,vpa_mem_alvo_mi,vpa_cpu_min_m,vpa_cpu_max_m,vpa_mem_min_mi,vpa_mem_max_mi,reinicios,nomes_pods
+1796773270.1,2,2,5.1,85.1,500.0,512.0,250.0,256.0,1000.0,512.0,0,,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773280.6,2,2,5.1,85.1,500.0,512.0,250.0,256.0,1000.0,512.0,2,1,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773291.1,2,2,5.1,85.1,500.0,512.0,250.0,256.0,1000.0,512.0,2,1,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773301.2,2,2,5.1,85.1,500.0,512.0,250.0,256.0,1000.0,512.0,2,1,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773311.2,2,2,5.1,85.1,500.0,512.0,250.0,256.0,1000.0,512.0,2,1,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773321.3,2,2,5.1,85.1,500.0,512.0,250.0,256.0,1000.0,512.0,2,1,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773331.3,2,2,147.7,89.5,500.0,512.0,250.0,256.0,1000.0,512.0,2,1,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773341.3,2,2,147.7,89.5,500.0,512.0,250.0,256.0,1000.0,512.0,2,29,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773352.0,2,2,147.7,89.5,500.0,512.0,250.0,256.0,1000.0,512.0,2,29,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773362.0,2,2,147.7,89.5,500.0,512.0,250.0,256.0,1000.0,512.0,2,29,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773372.1,2,2,147.7,89.5,500.0,512.0,250.0,256.0,1000.0,512.0,2,29,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773382.1,2,2,147.7,89.5,500.0,512.0,250.0,256.0,1000.0,512.0,2,29,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773392.1,2,2,338.9,89.6,500.0,512.0,250.0,256.0,1000.0,512.0,2,29,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773402.6,2,2,338.9,89.6,500.0,512.0,250.0,256.0,1000.0,512.0,2,68,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773412.6,2,2,338.9,89.6,500.0,512.0,250.0,256.0,1000.0,512.0,2,68,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773422.7,2,2,338.9,89.6,500.0,512.0,250.0,256.0,1000.0,512.0,2,68,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773432.8,2,2,338.9,89.6,500.0,512.0,250.0,256.0,1000.0,512.0,2,68,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773442.9,2,2,338.9,89.6,500.0,512.0,250.0,256.0,1000.0,512.0,2,68,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773452.8,2,2,730.1,89.8,500.0,512.0,250.0,256.0,1000.0,512.0,2,68,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773463.4,2,2,730.1,89.8,500.0,512.0,250.0,256.0,1000.0,512.0,2,146,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773473.4,2,2,730.1,89.8,500.0,512.0,250.0,256.0,1000.0,512.0,2,146,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773483.5,2,2,730.1,89.8,500.0,512.0,250.0,256.0,1000.0,512.0,2,146,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773493.5,2,2,730.1,89.8,500.0,512.0,250.0,256.0,1000.0,512.0,2,146,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773503.5,2,2,730.1,89.8,500.0,512.0,250.0,256.0,1000.0,512.0,2,146,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-d4j9d
+1796773513.9,3,2,785.2,90.0,750.0,768.0,250.0,256.0,1000.0,512.0,3,146,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773524.4,3,3,785.2,90.0,750.0,768.0,250.0,256.0,1000.0,512.0,3,157,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773534.9,3,3,785.2,90.0,750.0,768.0,250.0,256.0,1000.0,512.0,3,157,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773544.9,3,3,785.2,90.0,750.0,768.0,250.0,256.0,1000.0,512.0,3,157,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773554.9,3,3,785.2,90.0,750.0,768.0,250.0,256.0,1000.0,512.0,3,157,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773565.4,3,3,785.2,90.0,750.0,768.0,250.0,256.0,1000.0,512.0,4,157,,,,,,,,0,cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773575.4,4,3,1836.9,152.2,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,157,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773585.9,4,4,1836.9,152.2,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,343,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773596.3,4,4,1836.9,152.2,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,343,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773606.8,4,4,1836.9,152.2,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,343,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773617.3,4,4,1836.9,152.2,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,343,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773627.8,4,4,1836.9,152.2,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,343,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773637.8,4,4,1998.4,194.8,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,343,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773647.8,4,4,1998.4,194.8,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,261,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773657.8,4,4,1998.4,194.8,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,261,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773667.8,4,4,1998.4,194.8,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,261,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773678.4,4,4,1998.4,194.8,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,261,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773688.5,4,4,1041.7,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,261,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773698.6,4,4,1041.7,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,261,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773708.6,4,4,1041.7,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,104,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773718.7,4,4,1041.7,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,104,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773728.7,4,4,1041.7,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,104,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773738.8,4,4,1041.7,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,104,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773748.8,4,4,336.2,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,104,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
+1796773758.9,4,4,336.2,195.4,1000.0,1024.0,250.0,256.0,1000.0,512.0,4,104,,,,,,,,0,cpu-service-866d69f89d-4tfhb cpu-service-866d69f89d-7hzml cpu-service-866d69f89d-8wn92 cpu-service-866d69f89d-d4j9d
