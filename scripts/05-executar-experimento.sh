@@ -102,7 +102,7 @@ kubectl get events -n $NS --sort-by=.lastTimestamp > "$SAIDA/eventos.txt" || tru
   > "$SAIDA/autoscaler.txt" 2>/dev/null || true
 cat > "$SAIDA/meta.json" <<EOF
 {"app": "$APP", "politica": "$POL", "perfil": "$PERFIL", "escala": $ESCALA,
- "rps_baixo": $RPS_BAIXO, "rps_medio": $RPS_MEDIO, "rps_alto": $RPS_ALTO,
+ "rps_baixo": "$RPS_BAIXO", "rps_medio": "$RPS_MEDIO", "rps_alto": "$RPS_ALTO",
  "inicio": $INICIO, "fim": $FIM, "intervalo_coleta": $INTERVALO}
 EOF
 

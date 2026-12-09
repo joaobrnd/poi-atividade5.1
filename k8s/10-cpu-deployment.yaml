@@ -34,9 +34,15 @@ spec:
               port: 8001
             initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 3
+            timeoutSeconds: 3
           livenessProbe:
             httpGet:
               path: /health
               port: 8001
             initialDelaySeconds: 15
             periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+            timeoutSeconds: 5
+            failureThreshold: 6
